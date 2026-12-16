@@ -1,0 +1,143 @@
+/* ── Shared by every section ────────────────────────────── */
+:root {
+  --edge: clamp(20px, calc(28vw - 148px), 300px); /* space left and right: 210 to 300px on a computer, less on a tablet */
+  --blue: #2746f5; /* the form in the story */
+  --heading: clamp(56px, min(6.4vw, 12svh), 124px); /* section headings: always the largest text in their section */
+}
+@media (max-width: 759px) { :root { --edge: 20px; --heading: clamp(38px, 12.6vw, 60px); } }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+.heading { font-size: var(--heading); font-weight: 600; line-height: 0.98; letter-spacing: -0.05em; word-spacing: 0.06em; }
+
+/* ── Landing page: opening screen ───────────────────────── */
+.hero {
+  /* Headline size. The height part leaves the next section showing at the bottom. */
+  --fs: max(60px, min(10.9vw, 18.2svh - 16px));
+  position: relative;
+  display: grid;
+  padding: clamp(18px, 2.4vw, 36px) var(--edge) calc(var(--fs) * 0.36);
+  overflow: hidden;
+}
+
+.top { position: relative; z-index: 20; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+.top nav { display: flex; gap: clamp(14px, 2vw, 32px); }
+.top a, .menu button { border: 0; font: inherit; color: inherit; text-decoration: none; padding: 10px 0; cursor: pointer; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 8px) / 0 1.5px no-repeat; transition: background-size 0.35s ease; }
+.top a:is(:hover, [aria-current]), .menu button:is(:hover, [aria-expanded="true"]) { background-size: 100% 1.5px; }
+.top :is(a, button):focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 2px; }
+
+/* Contact opens a small list */
+.menu { position: relative; }
+.drop { position: absolute; top: 100%; left: -18px; padding-top: 6px; visibility: hidden; opacity: 0; transform: translateY(-6px); transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s 0.25s; }
+.menu button[aria-expanded="true"] + .drop { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+.drop div { display: grid; justify-items: start; padding: 8px 18px; border-radius: 14px; background: #fff; box-shadow: 0 12px 32px rgb(17 17 17 / 0.12); }
+
+/* Phone: three lines, and a panel that slides in from the right */
+.burger { display: none; }
+@media (max-width: 759px) {
+  .burger { position: relative; z-index: 2; display: grid; place-items: center; width: 48px; height: 48px; margin-right: -12px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: color 0.3s ease; }
+  .burger i, .burger i::before, .burger i::after { display: block; width: 24px; height: 2px; border-radius: 2px; background: currentColor; transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease; }
+  .burger i { position: relative; }
+  .burger i::before, .burger i::after { content: ""; position: absolute; left: 0; top: 0; }
+  .burger i::before { transform: translateY(-7px); }
+  .burger i::after { transform: translateY(7px); }
+  .burger[aria-expanded="true"] { color: var(--bg); }
+  .burger[aria-expanded="true"] i { background: transparent; }
+  .burger[aria-expanded="true"] i::before, .burger[aria-expanded="true"] i::after { background: var(--bg); }
+  .burger[aria-expanded="true"] i::before { transform: rotate(45deg); }
+  .burger[aria-expanded="true"] i::after { transform: rotate(-45deg); }
+
+  /* The page behind, dimmed. A tap on it closes the menu. */
+  .top::before { content: ""; position: fixed; inset: 0; background: rgb(17 17 17 / 0.45); opacity: 0; visibility: hidden; transition: opacity 0.4s ease, visibility 0s 0.4s; }
+  .top:has(.burger[aria-expanded="true"])::before { opacity: 1; visibility: visible; transition-delay: 0s; }
+  html:has(.burger[aria-expanded="true"]) { overflow: hidden; }
+
+  .top nav {
+    position: fixed;
+    z-index: 1;
+    inset: 0 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    width: min(82vw, 340px);
+    padding: 104px 23px 32px 28px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--ink);
+    color: var(--bg);
+    visibility: hidden;
+    transform: translateX(100%);
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s 0.5s;
+  }
+  .burger[aria-expanded="true"] + nav { visibility: visible; transform: none; transition-delay: 0s; }
+  .top nav > a, .menu button { padding: 8px 0; font-size: 34px; font-weight: 500; line-height: 1.2; letter-spacing: -0.045em; background-position: 0 calc(100% - 6px); }
+  .top nav :is(a, button):focus-visible { outline-color: var(--bg); }
+
+  /* Contact unfolds in place, with a plus that turns into a minus */
+  .menu { width: 100%; }
+  .menu button { display: flex; justify-content: space-between; align-items: center; width: 100%; text-align: left; background: none; }
+  .menu button::after { content: ""; width: 18px; height: 18px; background: linear-gradient(currentColor, currentColor) center / 18px 2px no-repeat, linear-gradient(currentColor, currentColor) center / 2px 18px no-repeat; transition: background-size 0.3s ease; }
+  .menu button[aria-expanded="true"]::after { background-size: 18px 2px, 2px 0; }
+  .drop { position: static; display: grid; grid-template-rows: 0fr; padding: 0; transform: none; transition: grid-template-rows 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, visibility 0s 0.4s; }
+  .menu button[aria-expanded="true"] + .drop { grid-template-rows: 1fr; }
+  .drop div { min-height: 0; padding: 0; overflow: hidden; border-radius: 0; background: none; box-shadow: none; font-size: 18px; }
+  .drop a { padding: 10px 0; opacity: 0.75; }
+  .drop a:last-child { margin-bottom: 10px; }
+}
+@media (max-width: 759px) and (prefers-reduced-motion: reduce) { .top nav, .top::before, .drop, .burger i, .burger i::before, .burger i::after { transition: none; } }
+
+.headline {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1em;
+  font-size: var(--fs);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+  touch-action: pan-y;
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.side { display: block; }
+.side-left { margin-top: 0.2em; margin-left: -0.04em; }
+.side-right { text-align: right; }
+.line { display: block; white-space: nowrap; }
+
+/* Built by hero.js: one .ch per letter, each with its picture on top */
+.ch { position: relative; display: inline-block; white-space: pre; will-change: transform; }
+.ch:has(b:only-child) { letter-spacing: -0.02em; } /* spaces and brackets */
+.side-right .line:last-child .ch:has(img) { color: var(--blue); } /* the word "visible", not its brackets */
+.ch b { display: inline-block; font-weight: inherit; will-change: transform, opacity; }
+.ch img {
+  position: absolute;
+  left: 50%;
+  top: 53%;
+  width: 1.5em;
+  height: 1.5em;
+  margin: -0.75em 0 0 -0.75em;
+  max-width: none;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.about {
+  position: absolute;
+  left: var(--edge);
+  bottom: calc(var(--fs) * 0.36 + 0.5em);
+  max-width: 17ch; /* narrow, so "( visible )" has room to open towards it */
+  font-size: clamp(16px, 1.35vw, 22px);
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+/* Wait for hero.js to bring the page in once the loader opens */
+.js .top, .js .about { opacity: 0; transition: opacity 0.9s ease 0.7s; }
+.js .is-in .top, .js .is-in .about { opacity: 1; }
+
+@media (max-width: 759px) {
+  .hero { --fs: min(17.5vw, 12svh); padding-bottom: 36px; }
+  .headline { gap: 0.4em; margin-top: 0.7em; }
+  .side-left { margin-top: 0; }
+  .about { position: static; max-width: 25ch; margin-top: 2.2em; }
+}

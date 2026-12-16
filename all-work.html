@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>All work by Alpesh Kanzariya</title>
+  <meta name="description" content="Branding, packaging and campaign designs by Alpesh Kanzariya, on the wall of a tunnel you can scroll into." />
+  <link rel="canonical" href="https://www.alpeshffx.info/all-work.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.alpeshffx.info/all-work.html" />
+  <meta property="og:title" content="All work by Alpesh Kanzariya" />
+  <meta property="og:description" content="Branding, packaging and campaign designs by Alpesh Kanzariya, on the wall of a tunnel you can scroll into." />
+  <meta property="og:image" content="https://www.alpeshffx.info/media/share.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/loader.css" />
+  <link rel="stylesheet" href="css/hero.css" />
+  <link rel="stylesheet" href="css/all-work.css" />
+</head>
+<body class="all-work">
+  <header class="top">
+    <a class="name" href="index.html">Alpesh Kanzariya</a>
+    <!-- On a phone the three lines open the menu from the side: js/menu.js -->
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><i></i></button>
+    <nav id="site-menu" aria-label="Main">
+      <a href="about.html">About Us</a>
+      <a href="all-work.html" aria-current="page">Work</a>
+      <div class="menu">
+        <button type="button" aria-expanded="false" aria-controls="contact-menu">Contact</button>
+        <div class="drop" id="contact-menu">
+          <div>
+            <a href="https://www.behance.net/alpeshkanzariya1" target="_blank" rel="noopener">Behance</a>
+            <a href="https://www.linkedin.com/in/alpesh-design/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="mailto:kanzariyaalpesh2023@gmail.com">Email</a>
+          </div>
+        </div>
+      </div>
+      <a href="https://drive.google.com/file/d/1qSQ1SjDHZ_ojxDV39ZvRfSLdwFTKllsa/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1 class="unseen">All work</h1>
+
+    <!-- The tunnel: js/all-work.js. Its designs: js/all-work-data.js -->
+    <div class="tunnel"><canvas aria-hidden="true"></canvas></div>
+
+    <!-- The same projects as plain links, filled in by js/all-work.js -->
+    <ul class="list" id="project-list"></ul>
+
+    <div class="foot">
+      <p class="hint">Scroll to go in. Drag to turn. Click a design.</p>
+      <button class="switch" type="button" aria-expanded="false" aria-controls="project-list">[Project list]</button>
+    </div>
+  </main>
+
+  <!-- One design, large -->
+  <dialog class="shown" tabindex="-1" aria-labelledby="shown-name">
+    <img alt="" draggable="false" />
+    <div class="shown-text">
+      <p><strong id="shown-name"></strong> <span></span></p>
+      <a target="_blank" rel="noopener">[See it on Behance]</a>
+    </div>
+    <button class="shown-close" type="button">[Close]</button>
+  </dialog>
+
+  <noscript><p class="plain"><a href="https://www.behance.net/alpeshkanzariya1">See all work on Behance</a></p></noscript>
+
+  <script src="js/menu.js"></script>
+  <script src="js/all-work-data.js"></script>
+  <script src="js/all-work.js"></script>
+</body>
+</html>

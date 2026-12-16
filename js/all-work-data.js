@@ -1,0 +1,77 @@
+/* Every design in the tunnel, project by project.
+   Images: media/all-work/small and large, named slug-01.webp, slug-02.webp and so on.
+   sizes: width and height of each large image, in the same order. */
+window.PROJECTS = [
+  {
+    slug: "orvex",
+    name: "ORVEX",
+    kind: "Brand identity and event branding",
+    link: "https://www.behance.net/gallery/258037059/ORVEX-Brand-Identity-Event-Branding",
+    button: "[See the brand on Behance]",
+    sizes: [[1400, 563], [1400, 788], [1400, 606], [1400, 494], [1400, 610], [1400, 788], [1400, 919], [1400, 610], [600, 818], [1400, 1745], [1400, 984], [1400, 984]],
+  },
+  {
+    slug: "packaging",
+    name: "Pouches, Bottles & Jars",
+    kind: "Packaging design",
+    link: "https://www.behance.net/gallery/225551489/Packaging-Design-Pouches-Bottles-Jars",
+    button: "[See the packaging on Behance]",
+    sizes: [[1400, 1080], [1400, 1080], [1400, 1080], [1400, 1080], [1400, 1080], [1400, 1080], [1400, 1080], [1400, 1080], [1400, 1080], [1400, 1080], [1400, 1080]],
+  },
+  {
+    slug: "negotiation",
+    name: "Winning Negotiation",
+    kind: "Training booklet",
+    link: "https://www.behance.net/gallery/257548745/Winning-Negotiation-Corporate-Training-Booklet-Design",
+    button: "[See the booklet on Behance]",
+    sizes: [[1400, 788], [1400, 753], [1400, 785], [1400, 787], [1400, 817], [1271, 1800], [1271, 1800], [1271, 1800], [1271, 1800], [1271, 1800], [1271, 1800]],
+  },
+  {
+    slug: "cafe",
+    name: "Barista Coffee",
+    kind: "Café social campaign",
+    link: "https://www.behance.net/gallery/228772935/Cafe-Social-Media-Campaign-Design",
+    button: "[See the campaign on Behance]",
+    sizes: [[1400, 1750], [1400, 1750], [1400, 1750], [1400, 1750], [1400, 1750], [1400, 1750], [1400, 1750], [1400, 1750], [1400, 1750], [1400, 1750], [1400, 1750], [1400, 1750]],
+  },
+  {
+    slug: "education",
+    name: "SkillSpark",
+    kind: "Education brand identity",
+    link: "https://www.behance.net/gallery/223950101/Brand-identity-Education-Branding",
+    button: "[See the brand on Behance]",
+    sizes: [[1400, 788], [1400, 788], [1400, 788], [1400, 788], [1400, 788], [1400, 788], [1400, 788], [1400, 788], [1400, 788], [1400, 788], [1400, 788], [1400, 788], [1400, 788], [1400, 788], [1400, 788], [1400, 788], [1400, 788], [1400, 788], [1400, 788], [1400, 788], [1400, 788]],
+  },
+  {
+    slug: "concrete",
+    name: "Avermix",
+    kind: "Ready-mix concrete social campaign",
+    link: "https://www.behance.net/gallery/228567793/Ready-Mix-Concrete-Social-Media-Campaign-Design",
+    button: "[See the campaign on Behance]",
+    sizes: [[1400, 1750], [1400, 1750], [1400, 1750], [1400, 1750], [1400, 1750], [1400, 1750], [1400, 1750], [1400, 1750], [1400, 1750], [1400, 1750], [1400, 1750]],
+  },
+  {
+    slug: "agri",
+    name: "GreenMd",
+    kind: "Agriculture social campaign",
+    link: "https://www.behance.net/gallery/224115021/Social-Media-Creative-For-Agriculture",
+    button: "[See the campaign on Behance]",
+    sizes: [[1400, 1400], [1400, 1400], [1400, 1400], [1400, 1400], [1400, 1400], [1400, 1400], [1400, 1400], [1400, 1400], [1400, 1400]],
+  },
+  {
+    slug: "health",
+    name: "Agile Health",
+    kind: "Healthcare social campaign",
+    link: "https://www.behance.net/gallery/218171395/Creative-Clean-Social-Media-Design-for-Healthcare",
+    button: "[See the campaign on Behance]",
+    sizes: [[1400, 1050], [1400, 1537], [1400, 1537], [1400, 1537], [1400, 1537], [1400, 1537]],
+  },
+  {
+    slug: "standee",
+    name: "Sonal Krupa Foodzone",
+    kind: "Outdoor standee",
+    link: "https://www.behance.net/gallery/251830599/Sonal-Krupa-Foodzone-Outdoor-Standee-Design",
+    button: "[See the standee on Behance]",
+    sizes: [[1400, 1095], [914, 1800]],
+  },
+];

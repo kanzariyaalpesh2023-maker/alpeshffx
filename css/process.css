@@ -1,0 +1,104 @@
+/* ── Process: one idea, from brief to every format ─────────────── */
+.process {
+  --lemon: #f3d65c;
+  position: relative;
+  height: 509svh; /* 100 for the screen itself, the rest is the length of the story */
+  border-radius: 28px 28px 0 0;
+  background: var(--ink);
+}
+.pin { position: sticky; top: 0; height: 100svh; overflow: hidden; border-radius: 28px 28px 0 0; }
+
+/* Two copies of the same view: ink and lines, then (.lit, added by process.js) full
+   colour. The edge between them rises up the screen and turns one into the other. */
+.view { position: absolute; inset: 0; overflow: hidden; isolation: isolate; background: var(--ink); color: var(--bg); }
+.view.lit { background: var(--lemon); color: var(--ink); visibility: hidden; will-change: clip-path; }
+
+.p-top {
+  position: absolute;
+  z-index: 2;
+  inset: clamp(24px, 3.4svh, 40px) var(--edge) auto;
+  display: grid;
+  gap: clamp(14px, 2.8svh, 30px);
+}
+
+/* The journey: [Brief]——[Focus]——… Each line fills (--go, 0 to 1) on the way to the next stop */
+.steps { display: flex; margin: 0; padding: 0; list-style: none; }
+.steps li { display: flex; align-items: center; white-space: nowrap; }
+.steps li:not(:last-child) { flex: 1 1 auto; }
+.steps span { opacity: 0.55; transition: opacity 0.4s ease; }
+.steps span::before { content: "["; }
+.steps span::after { content: "]"; }
+.steps .is-past span { opacity: 0.8; }
+.steps .is-on span { opacity: 1; }
+.steps i { position: relative; flex: 1; height: 1px; margin: 0.1em clamp(3px, 0.6vw, 10px) 0; }
+.steps i::before, .steps i::after { content: ""; position: absolute; inset: 0; background: currentColor; }
+.steps i::before { opacity: 0.25; }
+.steps i::after { transform: scaleX(var(--go, 0)); transform-origin: 0 50%; }
+/* Where you are now */
+.steps b { position: absolute; z-index: 1; left: calc(var(--go, 0) * 100%); top: 50%; width: 7px; height: 7px; margin: -3.5px; border-radius: 50%; background: currentColor; transform: scale(0); transition: transform 0.25s ease; }
+.steps .is-moving b { transform: scale(1); }
+
+/* Everything in the scene is placed by process.js */
+.scene > * { position: absolute; left: 0; top: 0; will-change: transform; }
+.note {
+  font-size: clamp(26px, 2.7vw, 50px);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+  opacity: 0;
+}
+/* The idea itself: dots, then lines, then solid. js/form.js draws it. */
+.form { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; }
+/* Construction lines behind the sketch */
+.guides { overflow: visible; fill: none; stroke: currentColor; stroke-width: 1px; stroke-dasharray: 2 5; opacity: 0.4; }
+.guides * { vector-effect: non-scaling-stroke; }
+.mark { display: block; width: 100%; height: 100%; overflow: visible; }
+.flat { color: var(--blue); } /* stands in for the 3D form where WebGL is missing */
+.lit .guides, .view:not(.lit) :is(.lead, .why, .it, .label, .flat) { display: none; }
+
+/* From a word to the form it became */
+.lead { height: 1.5px; background: currentColor; transform-origin: 0 50%; z-index: 3; }
+.why { font-size: clamp(13px, 1.05vw, 17px); line-height: 1.25; white-space: nowrap; opacity: 0; }
+
+/* The formats. Everything is sized from --u, the height of the poster. */
+.it { width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); visibility: hidden; }
+.label { font-size: clamp(13px, 1.05vw, 17px); white-space: nowrap; opacity: 0; }
+.it div { position: absolute; overflow: hidden; }
+.sheet { inset: 0; box-shadow: 0 calc(var(--u) * 0.05) calc(var(--u) * 0.12) rgb(17 17 17 / 0.13); }
+
+.poster .sheet { background: var(--lemon); color: var(--blue); }
+.poster .mark { position: absolute; left: 22%; top: 36%; width: 118%; height: auto; }
+.poster p { position: absolute; left: 8%; top: 5%; color: var(--ink); font-size: calc(var(--u) * 0.1); line-height: 0.98; letter-spacing: -0.05em; }
+
+.cards .sheet { inset: auto; width: 84%; height: 74%; border-radius: calc(var(--u) * 0.015); }
+.cards .sheet:first-child { right: 0; top: 0; background: var(--blue); color: var(--lemon); }
+.cards .sheet:first-child .mark { position: absolute; width: 34%; height: auto; right: 9%; top: 12%; }
+.cards .sheet:last-child { left: 0; bottom: 0; background: #fff; color: var(--blue); }
+.cards .sheet:last-child .mark { position: absolute; width: 13%; height: auto; left: 8%; top: 12%; }
+.cards p { position: absolute; left: 8%; bottom: 11%; color: var(--ink); font-size: calc(var(--u) * 0.052); line-height: 1.2; letter-spacing: -0.02em; }
+
+.it .cube { --s: calc(var(--u) * 0.6); left: 50%; top: 50%; width: var(--s); height: var(--s); margin: calc(var(--s) / -2); overflow: visible; transform-style: preserve-3d; transform: rotateX(-24deg) rotateY(var(--spin, -36deg)); }
+.cube div { inset: 0; padding: 17%; backface-visibility: hidden; color: var(--lemon); background: var(--blue); }
+.cube .front { transform: translateZ(calc(var(--s) / 2)); }
+.cube .side { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); background: #1b34c9; }
+.cube .left { transform: rotateY(-90deg) translateZ(calc(var(--s) / 2)); background: #1b34c9; }
+.cube .lid { transform: rotateX(90deg) translateZ(calc(var(--s) / 2)); padding: 0; background: #4d67ff; }
+.cube .lid::after { content: ""; position: absolute; inset: 0 44%; background: var(--lemon); }
+
+.phone .sheet { border: calc(var(--u) * 0.018) solid var(--ink); border-radius: calc(var(--u) * 0.075); background: #fff; color: #e8412a; }
+.phone .sheet div { inset: 0 0 46%; padding: 14% 12% 10%; background: #f6bccf; }
+.phone p { position: absolute; left: 9%; top: 59%; color: var(--ink); font-size: calc(var(--u) * 0.062); line-height: 1.02; letter-spacing: -0.04em; }
+.phone .sheet::after { content: ""; position: absolute; left: 9%; bottom: 6%; width: 46%; height: 8.5%; border-radius: 99px; background: var(--ink); }
+
+.post .sheet { padding: 13%; background: #bfe0cb; color: #0c6b47; }
+
+.says { position: absolute; inset: auto var(--edge) clamp(22px, 4svh, 44px); display: grid; z-index: 2; }
+.says p { grid-area: 1 / 1; max-width: 27ch; font-size: clamp(16px, 1.35vw, 22px); line-height: 1.35; opacity: 0; transition: opacity 0.35s ease; text-wrap: pretty; }
+.says p.is-on { opacity: 1; transition-delay: 0.15s; }
+
+@media (max-width: 759px) {
+  .steps { font-size: min(13px, 3.25vw); letter-spacing: -0.02em; }
+  .steps b { width: 5px; height: 5px; margin: -2.5px; }
+  .why { width: 5.4em; white-space: normal; }
+}

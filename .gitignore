@@ -1,19 +1,1 @@
-# macOS
 .DS_Store
-
-# Older media still on disk but not used by the site (kept out of the repo)
-media/headshot.svg
-media/work/lv-*
-media/work/skillspark/
-media/work/orvex/orvex-booklet.jpg
-media/work/orvex/orvex-type.jpg
-media/explore/avermix-strong.webp
-media/explore/compass.*
-media/explore/fleet.*
-media/explore/lighthouse.*
-media/explore/logo.*
-media/explore/markers.*
-media/explore/quote.*
-media/explore/sail.*
-media/explore/sails.*
-media/explore/storm.*

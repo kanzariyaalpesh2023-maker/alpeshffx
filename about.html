@@ -3,18 +3,59 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>About</title>
-  <meta name="description" content="About Alpesh Kanzariya, Creative Designer" />
+  <title>About Alpesh Kanzariya</title>
+  <meta name="description" content="Alpesh Kanzariya is a creative designer working on branding, packaging and campaigns." />
+  <link rel="canonical" href="https://www.alpeshffx.info/about.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.alpeshffx.info/about.html" />
+  <meta property="og:title" content="About Alpesh Kanzariya" />
+  <meta property="og:description" content="Alpesh Kanzariya is a creative designer working on branding, packaging and campaigns." />
+  <meta property="og:image" content="https://www.alpeshffx.info/media/share.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/loader.css" />
+  <link rel="stylesheet" href="css/hero.css" />
+  <link rel="stylesheet" href="css/me.css" />
 </head>
 <body class="about-page">
-  <nav class="case-nav" aria-label="Site" data-nav></nav>
-  <main data-about-page></main>
-  <script src="js/content.js"></script>
-  <script src="js/about.js"></script>
-  <script src="js/smooth.js"></script>
+  <header class="top">
+    <a class="name" href="index.html">Alpesh Kanzariya</a>
+    <!-- On a phone the three lines open the menu from the side: js/menu.js -->
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><i></i></button>
+    <nav id="site-menu" aria-label="Main">
+      <a href="about.html" aria-current="page">About Us</a>
+      <a href="all-work.html">Work</a>
+      <div class="menu">
+        <button type="button" aria-expanded="false" aria-controls="contact-menu">Contact</button>
+        <div class="drop" id="contact-menu">
+          <div>
+            <a href="https://www.behance.net/alpeshkanzariya1" target="_blank" rel="noopener">Behance</a>
+            <a href="https://www.linkedin.com/in/alpesh-design/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="mailto:kanzariyaalpesh2023@gmail.com">Email</a>
+          </div>
+        </div>
+      </div>
+      <a href="https://drive.google.com/file/d/1qSQ1SjDHZ_ojxDV39ZvRfSLdwFTKllsa/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
+    </nav>
+  </header>
+
+  <main class="me">
+    <h1 class="heading">Here’s me.</h1>
+    <div class="me-text">
+      <p class="me-lead">I’m Alpesh, a Creative Designer with 2.5+ years of experience. I turn ideas into visuals that look good and say the right thing.</p>
+      <p class="me-more">I take projects from first concept to final execution on my own, with care for consistency and detail.</p>
+      <ul class="jobs" aria-label="Experience">
+        <li><span>Crafters</span><span>Creative Designer</span><span>1.5 years</span></li>
+        <li><span>Digital Wing</span><span>Designer</span><span>6 months</span></li>
+        <li><span>Freelance</span><span>Freelance Designer</span><span>8 months</span></li>
+      </ul>
+      <a class="me-resume" href="https://drive.google.com/file/d/1qSQ1SjDHZ_ojxDV39ZvRfSLdwFTKllsa/view?usp=sharing" target="_blank" rel="noopener">[View resume]</a>
+    </div>
+    <img class="me-photo" src="media/about/alpesh.webp" width="1200" height="1098" alt="Alpesh Kanzariya, smiling" draggable="false" />
+  </main>
+
+  <script src="js/menu.js"></script>
 </body>
 </html>

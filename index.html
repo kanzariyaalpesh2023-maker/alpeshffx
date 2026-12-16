@@ -3,71 +3,178 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Portfolio</title>
-  <meta name="description" content="Motion designer portfolio" />
+  <title>Alpesh Kanzariya, creative designer</title>
+  <meta name="description" content="Creative designer working on branding, packaging and campaigns. You bring the idea, I make it visible." />
+  <link rel="canonical" href="https://www.alpeshffx.info/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.alpeshffx.info/" />
+  <meta property="og:title" content="Alpesh Kanzariya, creative designer" />
+  <meta property="og:description" content="Creative designer working on branding, packaging and campaigns. You bring the idea, I make it visible." />
+  <meta property="og:image" content="https://www.alpeshffx.info/media/share.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/loader.css" />
+  <link rel="stylesheet" href="css/hero.css" />
+  <link rel="stylesheet" href="css/process.css" />
+  <link rel="stylesheet" href="css/work.css" />
+  <noscript><style>.loader { display: none; }</style></noscript>
 </head>
-<body class="home">
-  <div id="page">
-    <main>
-      <!-- HERO -->
-      <section class="hero" id="top">
-        <a class="skip" href="#work">Skip to work</a>
-        <p class="intro"><span data-intro></span> <button class="more more-desktop" type="button">[more]</button></p>
-        <p class="status"><span data-status></span> <button class="more more-mobile" type="button">[more]</button></p>
-        <h1 class="giant" data-giant></h1>
-        <canvas class="strap" aria-hidden="true"></canvas>
-        <div class="badge" data-badge></div>
-        <canvas class="hardware" aria-hidden="true"></canvas>
-      </section>
-
-      <!-- WORK -->
-      <section class="work" id="work" aria-label="Selected work">
-        <div class="work-rows" data-work-rows></div>
-        <div class="work-entries" data-work-entries></div>
-        <div class="work-all"><a class="work-all-link" href="projects.html">View all work <span aria-hidden="true">→</span></a></div>
-      </section>
-
-      <!-- EXPLORATIONS -->
-      <section class="explore" aria-labelledby="explore-title">
-        <div class="explore-head">
-          <h2 id="explore-title" data-explore-title></h2>
-          <p class="explore-lead" data-explore-lead></p>
-        </div>
-        <ul class="board" data-board></ul>
-      </section>
-
-      <!-- CONTACT -->
-      <footer class="contact" id="contact">
-        <h2 data-footer-headline></h2>
-        <p data-footer-text></p>
-      </footer>
-    </main>
+<body>
+  <!-- Loading screen. Words, colours and timing: top of js/loader.js -->
+  <div class="loader" id="loader" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <canvas class="loader-rings" aria-hidden="true"></canvas>
+    <span class="loader-count" aria-hidden="true">0%</span>
   </div>
 
-  <!-- ABOUT DRAWER -->
-  <dialog class="about" aria-labelledby="about-title">
-    <div class="about-panel" data-about tabindex="-1"></div>
-  </dialog>
+  <main id="page">
+    <section class="hero" id="hero">
+      <header class="top">
+        <span class="name">Alpesh Kanzariya</span>
+        <!-- On a phone the three lines open the menu from the side: js/menu.js -->
+        <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><i></i></button>
+        <nav id="site-menu" aria-label="Main">
+          <a href="about.html">About Us</a>
+          <a href="all-work.html">Work</a>
+          <div class="menu">
+            <button type="button" aria-expanded="false" aria-controls="contact-menu">Contact</button>
+            <div class="drop" id="contact-menu">
+              <div>
+                <a href="https://www.behance.net/alpeshkanzariya1" target="_blank" rel="noopener">Behance</a>
+                <a href="https://www.linkedin.com/in/alpesh-design/" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="mailto:kanzariyaalpesh2023@gmail.com">Email</a>
+              </div>
+            </div>
+          </div>
+          <a href="https://drive.google.com/file/d/1qSQ1SjDHZ_ojxDV39ZvRfSLdwFTKllsa/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
+        </nav>
+      </header>
 
-  <!-- LIGHTBOX -->
-  <dialog class="lightbox" aria-label="Exploration">
-    <button class="lightbox-close" type="button" aria-label="Close">
-      <svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
-    </button>
-    <figure class="lightbox-figure">
-      <video playsinline muted loop></video>
-      <img alt="" />
-      <figcaption></figcaption>
-    </figure>
-  </dialog>
+      <!-- Letters turn into pictures of the work near the cursor: js/hero.js -->
+      <h1 class="headline" aria-label="You bring the idea, I make it visible">
+        <span class="side side-left" aria-hidden="true">
+          <span class="line">You bring</span>
+          <span class="line">the idea</span>
+        </span>
+        <span class="side side-right" aria-hidden="true">
+          <span class="line">I make it</span>
+          <span class="line">( visible )</span>
+        </span>
+      </h1>
 
-  <script src="js/content.js"></script>
-  <script src="js/main.js"></script>
-  <script src="js/badge.js"></script>
-  <script src="js/smooth.js"></script>
+      <p class="about">Creative Designer for branding, packaging and campaigns. Currently at Crafters.</p>
+    </section>
+
+    <!-- How any project goes, from brief to every format, told by scrolling: js/process.js -->
+    <section class="process" id="process" aria-labelledby="process-title">
+      <div class="pin">
+        <div class="view">
+          <div class="p-top">
+            <h2 class="heading" id="process-title">Here’s how.</h2>
+            <ol class="steps">
+              <li><span>Brief</span></li>
+              <li><span>Explore</span></li>
+              <li><span>Sketch</span></li>
+              <li><span>Design</span></li>
+              <li><span>Refine</span></li>
+              <li><span>Deliver</span></li>
+            </ol>
+          </div>
+
+          <div class="scene" aria-hidden="true">
+            <!-- data-keep: what stays. data-as: how it shows up in the design -->
+            <span class="note">Premium</span>
+            <span class="note" data-keep="simple" data-as="One clear shape">Simple</span>
+            <span class="note">Loud</span>
+            <span class="note">Classic</span>
+            <span class="note" data-keep="bold" data-as="Full colour">Bold</span>
+            <span class="note">Modern</span>
+            <span class="note" data-keep="warm" data-as="Soft edges">Warm</span>
+            <span class="note">Playful</span>
+          </div>
+
+          <div class="says">
+            <p>You tell me everything. I listen.</p>
+            <p>I try directions until one idea holds.</p>
+            <p>Rough lines first. No colour yet.</p>
+            <p>Then form, colour and detail bring it to life.</p>
+            <p>I test, compare and keep what works.</p>
+            <p>One idea, ready for every format.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected work. Every project opens on Behance. -->
+    <section class="work" id="work" aria-labelledby="work-title">
+      <h2 class="heading" id="work-title">Here’s the work.</h2>
+      <div class="projects">
+        <a class="project" href="https://www.behance.net/gallery/258037059/ORVEX-Brand-Identity-Event-Branding" target="_blank" rel="noopener">
+          <div class="p-text">
+            <h3>ORVEX</h3>
+            <p>Brand identity and event branding for a premium leadership programme, built on four pillars: collaboration, growth, focus and elevation.</p>
+            <p class="date">Nov 2026</p>
+            <p class="go"><span>[See the brand on Behance]</span></p>
+          </div>
+          <div class="previews">
+            <img src="media/work/orvex-08.webp" width="960" height="630" alt="" loading="lazy" decoding="async" draggable="false" />
+            <img src="media/work/orvex-09.webp" width="960" height="630" alt="" loading="lazy" decoding="async" draggable="false" />
+            <img src="media/work/orvex-12.webp" width="960" height="630" alt="" loading="lazy" decoding="async" draggable="false" />
+          </div>
+        </a>
+        <a class="project" href="https://www.behance.net/gallery/225551489/Packaging-Design-Pouches-Bottles-Jars" target="_blank" rel="noopener">
+          <div class="p-text">
+            <h3>Pouches, Bottles &amp; Jars</h3>
+            <p>A packaging system of 11 products, including 5 custom pouches, bottles and jars, designed from concept to print-ready files.</p>
+            <p class="date">May 2025</p>
+            <p class="go"><span>[See the packaging on Behance]</span></p>
+          </div>
+          <div class="previews">
+            <img src="media/work/packaging-00.webp" width="960" height="741" alt="" loading="lazy" decoding="async" draggable="false" />
+            <img src="media/work/packaging-04.webp" width="960" height="741" alt="" loading="lazy" decoding="async" draggable="false" />
+            <img src="media/work/packaging-11.webp" width="960" height="741" alt="" loading="lazy" decoding="async" draggable="false" />
+          </div>
+        </a>
+        <div class="project is-tall">
+          <div class="p-text">
+            <h3>Social Campaigns</h3>
+            <p>Social media campaigns for a café, a ready-mix concrete brand, an agriculture company and a healthcare clinic.</p>
+            <p class="date">2025</p>
+            <p class="go">See them on Behance:<br />
+              <a href="https://www.behance.net/gallery/228772935/Cafe-Social-Media-Campaign-Design" target="_blank" rel="noopener">[Café]</a>
+              <a href="https://www.behance.net/gallery/228567793/Ready-Mix-Concrete-Social-Media-Campaign-Design" target="_blank" rel="noopener">[Concrete]</a>
+              <a href="https://www.behance.net/gallery/224115021/Social-Media-Creative-For-Agriculture" target="_blank" rel="noopener">[Agriculture]</a>
+              <a href="https://www.behance.net/gallery/218171395/Creative-Clean-Social-Media-Design-for-Healthcare" target="_blank" rel="noopener">[Healthcare]</a>
+            </p>
+          </div>
+          <div class="previews">
+            <img src="media/work/barista-00.webp" width="720" height="900" alt="" loading="lazy" decoding="async" draggable="false" />
+            <img src="media/work/barista-02.webp" width="720" height="900" alt="" loading="lazy" decoding="async" draggable="false" />
+            <img src="media/work/barista-08.webp" width="720" height="900" alt="" loading="lazy" decoding="async" draggable="false" />
+          </div>
+        </div>
+      </div>
+      <a class="see-all" href="all-work.html">[See all work]</a>
+    </section>
+
+    <!-- Swipe, click or press Enter to open a WhatsApp chat: js/cta.js. Number and first message are in the link. -->
+    <section class="cta" id="contact" aria-labelledby="cta-title">
+      <h2 id="cta-title">Got an idea?</h2>
+      <a class="swipe" href="https://wa.me/919265907156?text=Hi%20Alpesh%2C%20I%20have%20an%20idea." target="_blank" rel="noopener" draggable="false" aria-label="Start a project on WhatsApp">
+        <span class="swipe-text">Swipe to start a project</span>
+        <span class="swipe-text is-lit" aria-hidden="true">Swipe to start a project</span>
+        <span class="swipe-text is-done" aria-hidden="true">Let’s make it visible</span>
+      </a>
+      <p class="cta-mail">Opens WhatsApp, or write to <a href="mailto:kanzariyaalpesh2023@gmail.com">kanzariyaalpesh2023@gmail.com</a></p>
+    </section>
+  </main>
+
+  <script src="js/hero.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/form.js"></script>
+  <script src="js/process.js"></script>
+  <script src="js/cta.js"></script>
+  <script src="js/loader.js"></script>
 </body>
 </html>
