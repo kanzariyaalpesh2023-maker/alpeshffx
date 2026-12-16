@@ -532,6 +532,11 @@
         sum += o.light[i];
         if (i && o.light[i] !== o.light[i - 1]) stops.push(`${o.light[i - 1] ? PAGE : INK} ${((i / n) * 100).toFixed(1)}%`, `${o.light[i] ? PAGE : INK} ${((i / n) * 100).toFixed(1)}%`);
       }
+      if (o.el.matches(".name")) { // the logo stands before the letters
+        const at = (y * copy.w + clamp(((box.x - 22) / EVERY) | 0, 0, copy.w - 1)) * 4;
+        const bright = 0.2126 * linear[copy.data[at]] + 0.7152 * linear[copy.data[at + 1]] + 0.0722 * linear[copy.data[at + 2]];
+        o.el.classList.toggle("on-dark", bright < (o.el.classList.contains("on-dark") ? 0.26 : 0.22));
+      }
       const most = sum > n / 2 ? PAGE : INK;
       o.el.style.color = most; // the underline, and the three lines on a phone
       if (o.text) o.text.style.backgroundImage = `linear-gradient(90deg, ${stops.length ? stops : [most, most]})`;

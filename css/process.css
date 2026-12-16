@@ -16,7 +16,7 @@
 .p-top {
   position: absolute;
   z-index: 2;
-  inset: clamp(24px, 3.4svh, 40px) var(--edge) auto;
+  inset: calc(var(--bar) + 21px + clamp(14px, 2.8svh, 32px)) var(--edge) auto; /* under the header */
   display: grid;
   gap: clamp(14px, 2.8svh, 30px);
 }

@@ -1,7 +1,5 @@
 /* ── All work: a tunnel of designs ──────────────────────── */
 .all-work { height: 100svh; overflow: hidden; overscroll-behavior: none; }
-.all-work > .top { position: fixed; inset: 0 0 auto; padding: clamp(18px, 2.4vw, 36px) var(--edge) 0; pointer-events: none; }
-.all-work > .top > *, .all-work > .top::before { pointer-events: auto; }
 .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 .tunnel { position: fixed; inset: 0; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; transition: opacity 0.5s ease, visibility 0s; }
@@ -13,9 +11,10 @@
 .all-work .burger[aria-expanded="true"] { color: var(--bg) !important; }
 
 /* They stay in the background: the designs come first */
-.all-work :is(.name, .foot) { font-size: 13px; }
+.all-work .foot { font-size: 13px; }
+.all-work .top .name { font-size: 15px; }
 .all-work :is(.name, .burger, .hint, .switch) { opacity: 0.7; transition: opacity 0.3s ease; }
-.all-work :is(.name, .switch):is(:hover, :focus-visible), .all-work .burger[aria-expanded="true"] { opacity: 1; }
+.all-work .switch:is(:hover, :focus-visible), .all-work .name:focus-visible, .all-work .burger[aria-expanded="true"] { opacity: 1; }
 .is-list .all-work .hint { opacity: 0; }
 @media (min-width: 760px) {
   .all-work nav { font-size: 13px; }
@@ -68,7 +67,6 @@
 .plain a { color: inherit; }
 
 @media (max-width: 759px) {
-  .all-work .name { padding: 0; }
   .list a { flex-direction: column; }
   .list span { text-align: left; }
   .shown-text span { display: block; margin: 0; }

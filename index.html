@@ -12,6 +12,9 @@
   <meta property="og:description" content="Creative designer working on branding, packaging and campaigns. You bring the idea, I make it visible." />
   <meta property="og:image" content="https://www.alpeshffx.info/media/share.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="favicon.ico" sizes="48x48" />
+  <link rel="icon" href="media/icon/tab-large.png" type="image/png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="media/icon/phone.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600&display=swap" rel="stylesheet" />
@@ -29,9 +32,9 @@
   </div>
 
   <main id="page">
-    <section class="hero" id="hero">
+    <section class="hero" id="hero" tabindex="-1">
       <header class="top">
-        <span class="name">Alpesh Kanzariya</span>
+        <a class="name" href="index.html" aria-label="Alpesh, home">Alpesh</a>
         <!-- On a phone the three lines open the menu from the side: js/menu.js -->
         <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><i></i></button>
         <nav id="site-menu" aria-label="Main">
@@ -168,10 +171,16 @@
       </a>
       <p class="cta-mail">Opens WhatsApp, or write to <a href="mailto:kanzariyaalpesh2023@gmail.com">kanzariyaalpesh2023@gmail.com</a></p>
     </section>
+
+    <!-- Comes in from "Here's how." on: js/top.js -->
+    <button class="to-top" type="button" aria-label="Back to top">
+      <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" pathLength="1" /><path d="M26 34V18M19 25l7-7 7 7" /></svg>
+    </button>
   </main>
 
   <script src="js/hero.js"></script>
   <script src="js/menu.js"></script>
+  <script src="js/top.js"></script>
   <script src="js/form.js"></script>
   <script src="js/process.js"></script>
   <script src="js/cta.js"></script>

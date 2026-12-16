@@ -103,6 +103,7 @@
     const keep = KEEP[pair[0].dataset.keep];
     return { pair, keep, order: i - keeps, born: null, lead: keep && lit.querySelectorAll(".lead")[keeps], why: keep && lit.querySelectorAll(".why")[keep ? keeps++ : 0] };
   });
+  const tops = both(".p-top")[0];
   const steps = both(".steps li");
   const says = both(".says p");
   const formats = [...lit.querySelectorAll(".it")];
@@ -119,17 +120,18 @@
   const flat = form ? null : lit.querySelector(".scene").appendChild(Object.assign(document.createElement("div"), { className: "flat", innerHTML: MARK }));
 
   // ── Sizes ──
-  let W, H, R, u, dpr, edge, under, cx, cy, tall, scale, places;
+  let W, H, R, u, dpr, edge, under, cx, cy, tall, scale, places, room;
   function measure() {
     W = pin.clientWidth;
     H = pin.clientHeight;
     tall = W < 760;
     edge = parseFloat(getComputedStyle(dark.querySelector(".says")).left);
     const header = dark.querySelector(".p-top");
+    room = parseFloat(getComputedStyle(root).getPropertyValue("--bar")) + 21; // kept free for the site header, as in process.css
     under = header.offsetTop + header.offsetHeight; // where the heading and journey end
-    R = (tall ? Math.min(H * 0.4, W * 0.5) : Math.min(H * 0.56, W * 0.4)) / 2; // the form, middle to tip
+    R = (tall ? Math.min(H * 0.4, W * 0.5) : Math.min(H * 0.54, W * 0.4)) / 2; // the form, middle to tip
     cx = W / 2;
-    cy = H * (tall ? 0.5 : 0.52);
+    cy = tall ? H * 0.5 : Math.max(H * 0.52, under + H * 0.03 + R); // clear of the journey
     dpr = Math.min(2, devicePixelRatio || 1);
     const wide = Math.round(W * dpr), high = Math.round(H * dpr);
     if (canvas.width !== wide) canvas.width = wide;
@@ -195,8 +197,8 @@
     notes.forEach((n, i) => {
       const [sx, sy, tilt, size] = spots[i];
       const room = (n.w * size) / 2 + (tall ? 16 : edge); // never past the page's side space
-      // On a wide screen the words share the space between the journey and the caption
-      const high = tall ? sy * H : mix(under + H * 0.1, H * 0.8, (sy - 0.25) / 0.52);
+      // The words share the space between the journey and the caption
+      const high = tall ? mix(under + H * 0.05, H * 0.77, (sy - 0.22) / 0.55) : mix(under + H * 0.1, H * 0.8, (sy - 0.25) / 0.52);
       let x = clamp(sx * W, room, W - room), y = high, turn = tilt, s = size, show = 1;
       // Arrives once it is on screen, then drifts a little until the editing starts.
       if (n.born === null && screenTop + y < innerHeight * 0.97) n.born = now + i * 45;
@@ -308,6 +310,8 @@
     if (Math.abs(target - pos) < 0.0005) pos = target;
     const corner = `${(28 * clamp(box.top / (innerHeight * 0.25))).toFixed(1)}px`;
     pin.style.borderRadius = `${corner} ${corner} 0 0`;
+    // Until the section reaches the header, its heading sits higher, so it shows on the opening screen
+    set(tops, "transform", `translateY(${-clamp(box.top, 0, room).toFixed(1)}px)`);
     // Nothing shows before the loading screen opens
     if (!document.getElementById("page").inert) draw(pos, now);
     requestAnimationFrame(frame);

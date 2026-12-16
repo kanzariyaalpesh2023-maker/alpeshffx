@@ -1,16 +1,16 @@
 /* ── About page ─────────────────────────────────────────── */
 .about-page { display: flex; flex-direction: column; min-height: 100svh; }
-.about-page > .top { padding: clamp(18px, 2.4vw, 36px) var(--edge) 0; }
+.about-page { padding-top: calc(clamp(18px, 2.4vw, 36px) + var(--bar)); }
 
 .me {
   flex: 1;
   display: grid;
-  grid-template: 1fr auto auto 1fr / minmax(0, 1fr) minmax(0, 1.08fr);
+  grid-template: 1fr auto auto 1fr / minmax(0, 1.08fr) minmax(0, 1fr); /* photo left, words right */
   column-gap: clamp(32px, 4vw, 80px);
   padding: 24px var(--edge) 0;
 }
-.me h1 { grid-area: 2 / 1; margin-bottom: clamp(24px, 4.5svh, 48px); }
-.me-text { grid-area: 3 / 1; padding-bottom: 24px; }
+.me h1 { grid-area: 2 / 2; margin-bottom: clamp(24px, 4.5svh, 48px); }
+.me-text { grid-area: 3 / 2; padding-bottom: 24px; }
 .me-lead { font-size: clamp(21px, 1.75vw, 34px); line-height: 1.24; letter-spacing: -0.03em; text-wrap: pretty; }
 .me-more { margin-top: 1.1em; max-width: 44ch; font-size: clamp(16px, 1.1vw, 18px); line-height: 1.45; opacity: 0.7; text-wrap: pretty; }
 
@@ -23,7 +23,7 @@
 .me-resume:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 2px; }
 
 /* Black and white, standing on the bottom of the page. Its white background melts into the page colour. */
-.me-photo { grid-area: 1 / 2 / 5 / 3; align-self: end; display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+.me-photo { grid-area: 1 / 1 / 5 / 2; align-self: end; display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
 
 @media (prefers-reduced-motion: no-preference) {
   .me > * { animation: me-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
@@ -33,7 +33,6 @@
 @keyframes me-in { from { opacity: 0; transform: translateY(18px); } }
 
 @media (max-width: 759px) {
-  .about-page .name { padding: 0; }
   .me { display: block; padding-top: 72px; }
   .me-text { padding-bottom: 20px; }
 }

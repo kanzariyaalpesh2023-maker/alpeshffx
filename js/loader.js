@@ -270,15 +270,21 @@
     return how === "back_forward" || (how === "navigate" && document.referrer.startsWith(`${location.origin}/`));
   }
 
+  // No loading screen this time, so nothing on the page waits for it either
+  function skip() {
+    document.documentElement.classList.add("is-quick");
+    finish();
+  }
+
   async function start() {
-    if (returning()) return finish();
+    if (returning()) return skip();
     if (CONFIG.oncePerVisit) {
       let seen = false;
       try {
         seen = sessionStorage.getItem("loader") === "1";
         sessionStorage.setItem("loader", "1");
       } catch {} // storage blocked: just play it
-      if (seen) return finish();
+      if (seen) return skip();
     }
     // Wait briefly for the font so letters don't change shape mid-animation.
     await Promise.race([document.fonts.load("600 20px 'Instrument Sans'", "A"), new Promise((r) => setTimeout(r, 1200))]);

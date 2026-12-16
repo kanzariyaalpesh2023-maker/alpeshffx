@@ -1,10 +1,11 @@
 /* ── Shared by every section ────────────────────────────── */
 :root {
   --edge: clamp(20px, calc(28vw - 148px), 300px); /* space left and right: 210 to 300px on a computer, less on a tablet */
+  --bar: 42px; /* height of the header */
   --blue: #2746f5; /* the form in the story */
   --heading: clamp(56px, min(6.4vw, 12svh), 124px); /* section headings: always the largest text in their section */
 }
-@media (max-width: 759px) { :root { --edge: 20px; --heading: clamp(38px, 12.6vw, 60px); } }
+@media (max-width: 759px) { :root { --edge: 20px; --bar: 48px; --heading: clamp(38px, 12.6vw, 60px); } }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 .heading { font-size: var(--heading); font-weight: 600; line-height: 0.98; letter-spacing: -0.05em; word-spacing: 0.06em; }
 
@@ -14,25 +15,109 @@
   --fs: max(60px, min(10.9vw, 18.2svh - 16px));
   position: relative;
   display: grid;
-  padding: clamp(18px, 2.4vw, 36px) var(--edge) calc(var(--fs) * 0.36);
+  padding: calc(clamp(18px, 2.4vw, 36px) + var(--bar)) var(--edge) calc(var(--fs) * 0.36);
+  outline: none;
   overflow: hidden;
 }
 
-.top { position: relative; z-index: 20; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+/* Always on screen. Once the page moves (.is-stuck, js/top.js) it sits on glass. */
+.top {
+  position: fixed;
+  z-index: 20;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  height: calc(clamp(18px, 2.4vw, 36px) + var(--bar));
+  padding: clamp(18px, 2.4vw, 36px) var(--edge) 0;
+  pointer-events: none;
+  transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1), padding 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease;
+}
+.top > *, .top::before { pointer-events: auto; }
+.top.is-stuck { height: calc(16px + var(--bar)); padding-top: 16px; }
+.top.on-dark { color: var(--bg); }
+
+/* Clear glass. js/top.js makes --lens, which bends what is behind along the edge, like a thick
+   piece of glass. Browsers that cannot bend it (Safari, Firefox) show the same glass, only blurred. */
+.top::after, .to-top {
+  background: linear-gradient(rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.05));
+  -webkit-backdrop-filter: var(--lens, blur(5px)) saturate(1.35);
+  backdrop-filter: var(--lens, blur(5px)) saturate(1.35);
+  box-shadow:
+    inset 1px 1.5px 1px -0.5px rgb(255 255 255 / 0.95), inset -1px -1.5px 1px -0.5px rgb(255 255 255 / 0.8), /* light on the rim */
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.45), inset 0 -6px 10px -8px rgb(17 17 17 / 0.22), /* its thickness */
+    0 0 0 0.75px rgb(17 17 17 / 0.16), 0 8px 22px -8px rgb(17 17 17 / 0.28);
+}
+.top.on-dark::after, .to-top.on-dark {
+  background: linear-gradient(rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.03));
+  box-shadow:
+    inset 1px 1.5px 1px -0.5px rgb(255 255 255 / 0.7), inset -1px -1.5px 1px -0.5px rgb(255 255 255 / 0.5),
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.2), inset 0 6px 12px -8px rgb(255 255 255 / 0.25),
+    0 0 0 0.75px rgb(0 0 0 / 0.5), 0 8px 22px -8px rgb(0 0 0 / 0.6);
+}
+.top::after { content: ""; position: absolute; z-index: -1; inset: 11px calc(var(--edge) - 24px) -5px; border-radius: 99px; opacity: 0; pointer-events: none; transition: opacity 0.35s ease, background 0.35s ease, box-shadow 0.35s ease; }
+.top.is-stuck::after { opacity: 1; }
+.to-top svg, .top.is-stuck .burger:not([aria-expanded="true"]) { filter: drop-shadow(0 0 5px rgb(245 245 243 / 0.9)); }
+.to-top.on-dark svg, .top.is-stuck.on-dark .burger:not([aria-expanded="true"]) { filter: drop-shadow(0 0 5px rgb(17 17 17 / 0.7)); }
+/* The glass is clear, so a soft glow round the letters keeps them readable over anything */
+.top.is-stuck :is(.name, nav > a, .menu > button) { text-shadow: 0 0 3px var(--bg), 0 0 6px var(--bg), 0 0 12px var(--bg), 0 0 18px var(--bg); }
+.top.is-stuck.on-dark :is(.name, nav > a, .menu > button) { text-shadow: 0 0 4px rgb(17 17 17 / 0.8), 0 0 10px rgb(17 17 17 / 0.8); }
+@media (prefers-reduced-transparency: reduce) {
+  .top::after, .to-top { background: #fff; }
+  .top.on-dark::after, .to-top.on-dark { background: #2a2a2a; }
+}
 .top nav { display: flex; gap: clamp(14px, 2vw, 32px); }
 .top a, .menu button { border: 0; font: inherit; color: inherit; text-decoration: none; padding: 10px 0; cursor: pointer; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 8px) / 0 1.5px no-repeat; transition: background-size 0.35s ease; }
 .top a:is(:hover, [aria-current]), .menu button:is(:hover, [aria-expanded="true"]) { background-size: 100% 1.5px; }
 .top :is(a, button):focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 2px; }
 
+/* The logo beside the name: one picture, blue on top and white below for dark backgrounds */
+.top .name { display: inline-flex; align-items: center; gap: 8px; height: var(--bar); padding-block: 4px 0; font-size: 18px; font-weight: 600; letter-spacing: -0.03em; background: none; /* no line on hover, unlike the menu */ }
+.name::before { content: ""; flex: none; width: 24px; height: 25px; background: url(../media/icon/mark.webp) 0 0 / 100% 200% no-repeat; transform: translateY(-3px); /* the letters sit 3px lower than the middle of the logo: looks level to the eye */ }
+.on-dark .name::before, .name.on-dark::before { background-position: 0 100%; }
+
 /* Contact opens a small list */
 .menu { position: relative; }
-.drop { position: absolute; top: 100%; left: -18px; padding-top: 6px; visibility: hidden; opacity: 0; transform: translateY(-6px); transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s 0.25s; }
+.drop { position: absolute; top: 100%; left: -18px; padding-top: 12px; visibility: hidden; opacity: 0; transform: translateY(-6px); transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s 0.25s; }
 .menu button[aria-expanded="true"] + .drop { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
-.drop div { display: grid; justify-items: start; padding: 8px 18px; border-radius: 14px; background: #fff; box-shadow: 0 12px 32px rgb(17 17 17 / 0.12); }
+.drop div { display: grid; justify-items: start; padding: 8px 18px; border-radius: 14px; background: #fff; color: var(--ink); box-shadow: 0 12px 32px rgb(17 17 17 / 0.12); }
+
+/* Back to the top. The ring (--read, 0 to 1) is how far down the page you are. */
+.to-top {
+  position: fixed;
+  z-index: 19;
+  right: clamp(16px, 2vw, 32px);
+  bottom: clamp(16px, 3.4svh, 32px);
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--ink);
+  cursor: pointer;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(12px) scale(0.85);
+  transition: opacity 0.3s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease, background 0.35s ease, box-shadow 0.35s ease, visibility 0s 0.45s;
+  -webkit-tap-highlight-color: transparent;
+}
+.to-top.is-on { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+.to-top.on-dark { color: var(--bg); }
+.to-top:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.to-top svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.to-top circle { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--read, 0)); transform: rotate(-90deg); transform-origin: center; }
+.to-top path { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+@media (hover: hover) { .to-top:hover path { transform: translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) { .top, .to-top, .to-top path { transition: none; } }
 
 /* Phone: three lines, and a panel that slides in from the right */
 .burger { display: none; }
 @media (max-width: 759px) {
+  .top.is-stuck { height: calc(12px + var(--bar)); padding-top: 12px; }
+  .top::after { inset: 10px 8px -2px; }
   .burger { position: relative; z-index: 2; display: grid; place-items: center; width: 48px; height: 48px; margin-right: -12px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: color 0.3s ease; }
   .burger i, .burger i::before, .burger i::after { display: block; width: 24px; height: 2px; border-radius: 2px; background: currentColor; transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease; }
   .burger i { position: relative; }
@@ -69,6 +154,7 @@
     transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s 0.5s;
   }
   .burger[aria-expanded="true"] + nav { visibility: visible; transform: none; transition-delay: 0s; }
+  .top.is-stuck nav > a, .top.is-stuck .menu > button { text-shadow: none !important; }
   .top nav > a, .menu button { padding: 8px 0; font-size: 34px; font-weight: 500; line-height: 1.2; letter-spacing: -0.045em; background-position: 0 calc(100% - 6px); }
   .top nav :is(a, button):focus-visible { outline-color: var(--bg); }
 
@@ -79,7 +165,7 @@
   .menu button[aria-expanded="true"]::after { background-size: 18px 2px, 2px 0; }
   .drop { position: static; display: grid; grid-template-rows: 0fr; padding: 0; transform: none; transition: grid-template-rows 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, visibility 0s 0.4s; }
   .menu button[aria-expanded="true"] + .drop { grid-template-rows: 1fr; }
-  .drop div { min-height: 0; padding: 0; overflow: hidden; border-radius: 0; background: none; box-shadow: none; font-size: 18px; }
+  .drop div { min-height: 0; padding: 0; overflow: hidden; border-radius: 0; background: none; color: inherit; box-shadow: none; font-size: 18px; }
   .drop a { padding: 10px 0; opacity: 0.75; }
   .drop a:last-child { margin-bottom: 10px; }
 }
@@ -132,8 +218,13 @@
 }
 
 /* Wait for hero.js to bring the page in once the loader opens */
-.js .top, .js .about { opacity: 0; transition: opacity 0.9s ease 0.7s; }
+.js .top, .js .about, .js .hero:not(.is-in) ~ .to-top { opacity: 0; }
+.js .hero:not(.is-in) .top { transition: none; }
+.js .about { transition: opacity 0.9s ease 0.7s; }
+.js .is-in .top { animation: top-in 0.9s ease 0.7s backwards; }
+@keyframes top-in { from { opacity: 0; } }
 .js .is-in .top, .js .is-in .about { opacity: 1; }
+.is-quick .is-in :is(.top, .about) { animation: none; transition-delay: 0s; transition-duration: 0.2s; } /* back on this page: no loading screen, no waiting */
 
 @media (max-width: 759px) {
   .hero { --fs: min(17.5vw, 12svh); padding-bottom: 36px; }

@@ -237,8 +237,9 @@
     }
 
     // 3. Draw
+    const quick = document.documentElement.classList.contains("is-quick");
     letters.forEach((l, i) => {
-      const p = still.matches ? (since >= 0 ? 1 : 0) : glide((since - i * 0.028) / 0.95);
+      const p = still.matches || quick ? (since >= 0 ? 1 : 0) : glide((since - i * 0.028) / 0.95);
       l.box.style.transform = `translate3d(${l.shift.toFixed(2)}px, ${((1 - p) * 0.4 * em).toFixed(2)}px, 0)`;
       l.box.style.opacity = p;
       if (!l.swaps) return;

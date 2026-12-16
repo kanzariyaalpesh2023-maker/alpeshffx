@@ -120,6 +120,6 @@ a.project:is(:hover, :focus-visible) .go span, .go a:is(:hover, :focus-visible) 
 .swipe.is-held, .swipe.is-held .roller { cursor: grabbing; }
 
 @media (max-width: 759px) {
-  .cta { gap: 24px; padding-block: 64px 56px; }
+  .cta { gap: 24px; padding-block: 64px 104px; } /* the last part is for the back to top button */
   .swipe { --h: 72px; }
 }
