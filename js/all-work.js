@@ -23,10 +23,8 @@
   const mix = (a, b, t) => a + (b - a) * t;
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
-  const designs = PROJECTS.flatMap((project) => project.sizes.map(([w, h], i) => {
-    const file = `${project.slug}-${String(i + 1).padStart(2, "0")}.webp`;
-    return { project, w, h, ratio: w / h, small: `media/all-work/small/${file}`, large: `media/all-work/large/${file}`, seen: 0 };
-  }));
+  const designs = PROJECTS.flatMap((project) => project.pictures.map(([file, w, h]) => (
+    { project, w, h, ratio: w / h, small: `media/all-work/small/${file}`, large: `media/all-work/large/${file}`, seen: 0 })));
 
   // ── The list, also what you get where WebGL is missing ──
   const list = $(".list"), toggle = $(".switch"), root = document.documentElement;
@@ -109,7 +107,7 @@
       if (t + TAU / size >= TO - FROM && rings.length) above = above.concat(rings[0].tiles); // the last ring meets the first
       let sum = 0;
       while (true) {
-        if (bag.length < 90) bag.push(...shuffled());
+        while (bag.length < 90) bag.push(...shuffled());
         const from = ring.at + (sum / size) * TAU, prev = ring.tiles;
         let best = 0, low = Infinity;
         for (let i = 0; i < 90; i++) {
@@ -192,7 +190,8 @@
     if (phone === innerWidth < 760) return;
     phone = innerWidth < 760;
     wall = null;
-    for (let seed = 1; seed < 20 && wall?.clashes !== 0; seed++) {
+    const until = performance.now() + 300; // with very few projects no order is perfect: take the best so far
+    for (let seed = 1; seed < 20 && wall?.clashes !== 0 && (!wall || performance.now() < until); seed++) {
       const w = arrange(phone ? CONFIG.ringPhone : CONFIG.ring, seed * 7919);
       if (!wall || w.clashes < wall.clashes) wall = w;
     }

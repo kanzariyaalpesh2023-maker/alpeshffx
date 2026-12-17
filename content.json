@@ -1,0 +1,706 @@
+{
+  "saved": "2026-12-16T17:12:26.000Z",
+  "home": {
+    "line": "Creative Designer for branding, packaging and campaigns. Currently at Crafters.",
+    "cards": [
+      {
+        "id": "orvex",
+        "title": "ORVEX",
+        "text": "Brand identity and event branding for a premium leadership programme, built on four pillars: collaboration, growth, focus and elevation.",
+        "date": "Nov 2026",
+        "shape": "wide",
+        "intro": "",
+        "links": [
+          {
+            "label": "See the brand on Behance",
+            "url": "https://www.behance.net/gallery/258037059/ORVEX-Brand-Identity-Event-Branding"
+          }
+        ],
+        "pictures": [
+          {
+            "file": "orvex-08.webp",
+            "w": 960,
+            "h": 630
+          },
+          {
+            "file": "orvex-09.webp",
+            "w": 960,
+            "h": 630
+          },
+          {
+            "file": "orvex-12.webp",
+            "w": 960,
+            "h": 630
+          }
+        ]
+      },
+      {
+        "id": "packaging",
+        "title": "Pouches, Bottles & Jars",
+        "text": "A packaging system of 11 products, including 5 custom pouches, bottles and jars, designed from concept to print-ready files.",
+        "date": "May 2025",
+        "shape": "wide",
+        "intro": "",
+        "links": [
+          {
+            "label": "See the packaging on Behance",
+            "url": "https://www.behance.net/gallery/225551489/Packaging-Design-Pouches-Bottles-Jars"
+          }
+        ],
+        "pictures": [
+          {
+            "file": "packaging-00.webp",
+            "w": 960,
+            "h": 741
+          },
+          {
+            "file": "packaging-04.webp",
+            "w": 960,
+            "h": 741
+          },
+          {
+            "file": "packaging-11.webp",
+            "w": 960,
+            "h": 741
+          }
+        ]
+      },
+      {
+        "id": "social",
+        "title": "Social Campaigns",
+        "text": "Social media campaigns for a café, a ready-mix concrete brand, an agriculture company and a healthcare clinic.",
+        "date": "2025",
+        "shape": "tall",
+        "intro": "See them on Behance:",
+        "links": [
+          {
+            "label": "Café",
+            "url": "https://www.behance.net/gallery/228772935/Cafe-Social-Media-Campaign-Design"
+          },
+          {
+            "label": "Concrete",
+            "url": "https://www.behance.net/gallery/228567793/Ready-Mix-Concrete-Social-Media-Campaign-Design"
+          },
+          {
+            "label": "Agriculture",
+            "url": "https://www.behance.net/gallery/224115021/Social-Media-Creative-For-Agriculture"
+          },
+          {
+            "label": "Healthcare",
+            "url": "https://www.behance.net/gallery/218171395/Creative-Clean-Social-Media-Design-for-Healthcare"
+          }
+        ],
+        "pictures": [
+          {
+            "file": "barista-00.webp",
+            "w": 720,
+            "h": 900
+          },
+          {
+            "file": "barista-02.webp",
+            "w": 720,
+            "h": 900
+          },
+          {
+            "file": "barista-08.webp",
+            "w": 720,
+            "h": 900
+          }
+        ]
+      }
+    ]
+  },
+  "projects": [
+    {
+      "id": "orvex",
+      "name": "ORVEX",
+      "kind": "Brand identity and event branding",
+      "link": "https://www.behance.net/gallery/258037059/ORVEX-Brand-Identity-Event-Branding",
+      "button": "See the brand on Behance",
+      "pictures": [
+        {
+          "file": "orvex-01.webp",
+          "w": 1400,
+          "h": 563
+        },
+        {
+          "file": "orvex-02.webp",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "file": "orvex-03.webp",
+          "w": 1400,
+          "h": 606
+        },
+        {
+          "file": "orvex-04.webp",
+          "w": 1400,
+          "h": 494
+        },
+        {
+          "file": "orvex-05.webp",
+          "w": 1400,
+          "h": 610
+        },
+        {
+          "file": "orvex-06.webp",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "file": "orvex-07.webp",
+          "w": 1400,
+          "h": 919
+        },
+        {
+          "file": "orvex-08.webp",
+          "w": 1400,
+          "h": 610
+        },
+        {
+          "file": "orvex-09.webp",
+          "w": 600,
+          "h": 818
+        },
+        {
+          "file": "orvex-10.webp",
+          "w": 1400,
+          "h": 1745
+        },
+        {
+          "file": "orvex-11.webp",
+          "w": 1400,
+          "h": 984
+        },
+        {
+          "file": "orvex-12.webp",
+          "w": 1400,
+          "h": 984
+        }
+      ]
+    },
+    {
+      "id": "packaging",
+      "name": "Pouches, Bottles & Jars",
+      "kind": "Packaging design",
+      "link": "https://www.behance.net/gallery/225551489/Packaging-Design-Pouches-Bottles-Jars",
+      "button": "See the packaging on Behance",
+      "pictures": [
+        {
+          "file": "packaging-01.webp",
+          "w": 1400,
+          "h": 1080
+        },
+        {
+          "file": "packaging-02.webp",
+          "w": 1400,
+          "h": 1080
+        },
+        {
+          "file": "packaging-03.webp",
+          "w": 1400,
+          "h": 1080
+        },
+        {
+          "file": "packaging-04.webp",
+          "w": 1400,
+          "h": 1080
+        },
+        {
+          "file": "packaging-05.webp",
+          "w": 1400,
+          "h": 1080
+        },
+        {
+          "file": "packaging-06.webp",
+          "w": 1400,
+          "h": 1080
+        },
+        {
+          "file": "packaging-07.webp",
+          "w": 1400,
+          "h": 1080
+        },
+        {
+          "file": "packaging-08.webp",
+          "w": 1400,
+          "h": 1080
+        },
+        {
+          "file": "packaging-09.webp",
+          "w": 1400,
+          "h": 1080
+        },
+        {
+          "file": "packaging-10.webp",
+          "w": 1400,
+          "h": 1080
+        },
+        {
+          "file": "packaging-11.webp",
+          "w": 1400,
+          "h": 1080
+        }
+      ]
+    },
+    {
+      "id": "negotiation",
+      "name": "Winning Negotiation",
+      "kind": "Training booklet",
+      "link": "https://www.behance.net/gallery/257548745/Winning-Negotiation-Corporate-Training-Booklet-Design",
+      "button": "See the booklet on Behance",
+      "pictures": [
+        {
+          "file": "negotiation-01.webp",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "file": "negotiation-02.webp",
+          "w": 1400,
+          "h": 753
+        },
+        {
+          "file": "negotiation-03.webp",
+          "w": 1400,
+          "h": 785
+        },
+        {
+          "file": "negotiation-04.webp",
+          "w": 1400,
+          "h": 787
+        },
+        {
+          "file": "negotiation-05.webp",
+          "w": 1400,
+          "h": 817
+        },
+        {
+          "file": "negotiation-06.webp",
+          "w": 1271,
+          "h": 1800
+        },
+        {
+          "file": "negotiation-07.webp",
+          "w": 1271,
+          "h": 1800
+        },
+        {
+          "file": "negotiation-08.webp",
+          "w": 1271,
+          "h": 1800
+        },
+        {
+          "file": "negotiation-09.webp",
+          "w": 1271,
+          "h": 1800
+        },
+        {
+          "file": "negotiation-10.webp",
+          "w": 1271,
+          "h": 1800
+        },
+        {
+          "file": "negotiation-11.webp",
+          "w": 1271,
+          "h": 1800
+        }
+      ]
+    },
+    {
+      "id": "cafe",
+      "name": "Barista Coffee",
+      "kind": "Café social campaign",
+      "link": "https://www.behance.net/gallery/228772935/Cafe-Social-Media-Campaign-Design",
+      "button": "See the campaign on Behance",
+      "pictures": [
+        {
+          "file": "cafe-01.webp",
+          "w": 1400,
+          "h": 1750
+        },
+        {
+          "file": "cafe-02.webp",
+          "w": 1400,
+          "h": 1750
+        },
+        {
+          "file": "cafe-03.webp",
+          "w": 1400,
+          "h": 1750
+        },
+        {
+          "file": "cafe-04.webp",
+          "w": 1400,
+          "h": 1750
+        },
+        {
+          "file": "cafe-05.webp",
+          "w": 1400,
+          "h": 1750
+        },
+        {
+          "file": "cafe-06.webp",
+          "w": 1400,
+          "h": 1750
+        },
+        {
+          "file": "cafe-07.webp",
+          "w": 1400,
+          "h": 1750
+        },
+        {
+          "file": "cafe-08.webp",
+          "w": 1400,
+          "h": 1750
+        },
+        {
+          "file": "cafe-09.webp",
+          "w": 1400,
+          "h": 1750
+        },
+        {
+          "file": "cafe-10.webp",
+          "w": 1400,
+          "h": 1750
+        },
+        {
+          "file": "cafe-11.webp",
+          "w": 1400,
+          "h": 1750
+        },
+        {
+          "file": "cafe-12.webp",
+          "w": 1400,
+          "h": 1750
+        }
+      ]
+    },
+    {
+      "id": "education",
+      "name": "SkillSpark",
+      "kind": "Education brand identity",
+      "link": "https://www.behance.net/gallery/223950101/Brand-identity-Education-Branding",
+      "button": "See the brand on Behance",
+      "pictures": [
+        {
+          "file": "education-01.webp",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "file": "education-02.webp",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "file": "education-03.webp",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "file": "education-04.webp",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "file": "education-05.webp",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "file": "education-06.webp",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "file": "education-07.webp",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "file": "education-08.webp",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "file": "education-09.webp",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "file": "education-10.webp",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "file": "education-11.webp",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "file": "education-12.webp",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "file": "education-13.webp",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "file": "education-14.webp",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "file": "education-15.webp",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "file": "education-16.webp",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "file": "education-17.webp",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "file": "education-18.webp",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "file": "education-19.webp",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "file": "education-20.webp",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "file": "education-21.webp",
+          "w": 1400,
+          "h": 788
+        }
+      ]
+    },
+    {
+      "id": "concrete",
+      "name": "Avermix",
+      "kind": "Ready-mix concrete social campaign",
+      "link": "https://www.behance.net/gallery/228567793/Ready-Mix-Concrete-Social-Media-Campaign-Design",
+      "button": "See the campaign on Behance",
+      "pictures": [
+        {
+          "file": "concrete-01.webp",
+          "w": 1400,
+          "h": 1750
+        },
+        {
+          "file": "concrete-02.webp",
+          "w": 1400,
+          "h": 1750
+        },
+        {
+          "file": "concrete-03.webp",
+          "w": 1400,
+          "h": 1750
+        },
+        {
+          "file": "concrete-04.webp",
+          "w": 1400,
+          "h": 1750
+        },
+        {
+          "file": "concrete-05.webp",
+          "w": 1400,
+          "h": 1750
+        },
+        {
+          "file": "concrete-06.webp",
+          "w": 1400,
+          "h": 1750
+        },
+        {
+          "file": "concrete-07.webp",
+          "w": 1400,
+          "h": 1750
+        },
+        {
+          "file": "concrete-08.webp",
+          "w": 1400,
+          "h": 1750
+        },
+        {
+          "file": "concrete-09.webp",
+          "w": 1400,
+          "h": 1750
+        },
+        {
+          "file": "concrete-10.webp",
+          "w": 1400,
+          "h": 1750
+        },
+        {
+          "file": "concrete-11.webp",
+          "w": 1400,
+          "h": 1750
+        }
+      ]
+    },
+    {
+      "id": "agri",
+      "name": "GreenMd",
+      "kind": "Agriculture social campaign",
+      "link": "https://www.behance.net/gallery/224115021/Social-Media-Creative-For-Agriculture",
+      "button": "See the campaign on Behance",
+      "pictures": [
+        {
+          "file": "agri-01.webp",
+          "w": 1400,
+          "h": 1400
+        },
+        {
+          "file": "agri-02.webp",
+          "w": 1400,
+          "h": 1400
+        },
+        {
+          "file": "agri-03.webp",
+          "w": 1400,
+          "h": 1400
+        },
+        {
+          "file": "agri-04.webp",
+          "w": 1400,
+          "h": 1400
+        },
+        {
+          "file": "agri-05.webp",
+          "w": 1400,
+          "h": 1400
+        },
+        {
+          "file": "agri-06.webp",
+          "w": 1400,
+          "h": 1400
+        },
+        {
+          "file": "agri-07.webp",
+          "w": 1400,
+          "h": 1400
+        },
+        {
+          "file": "agri-08.webp",
+          "w": 1400,
+          "h": 1400
+        },
+        {
+          "file": "agri-09.webp",
+          "w": 1400,
+          "h": 1400
+        }
+      ]
+    },
+    {
+      "id": "health",
+      "name": "Agile Health",
+      "kind": "Healthcare social campaign",
+      "link": "https://www.behance.net/gallery/218171395/Creative-Clean-Social-Media-Design-for-Healthcare",
+      "button": "See the campaign on Behance",
+      "pictures": [
+        {
+          "file": "health-01.webp",
+          "w": 1400,
+          "h": 1050
+        },
+        {
+          "file": "health-02.webp",
+          "w": 1400,
+          "h": 1537
+        },
+        {
+          "file": "health-03.webp",
+          "w": 1400,
+          "h": 1537
+        },
+        {
+          "file": "health-04.webp",
+          "w": 1400,
+          "h": 1537
+        },
+        {
+          "file": "health-05.webp",
+          "w": 1400,
+          "h": 1537
+        },
+        {
+          "file": "health-06.webp",
+          "w": 1400,
+          "h": 1537
+        }
+      ]
+    },
+    {
+      "id": "standee",
+      "name": "Sonal Krupa Foodzone",
+      "kind": "Outdoor standee",
+      "link": "https://www.behance.net/gallery/251830599/Sonal-Krupa-Foodzone-Outdoor-Standee-Design",
+      "button": "See the standee on Behance",
+      "pictures": [
+        {
+          "file": "standee-01.webp",
+          "w": 1400,
+          "h": 1095
+        },
+        {
+          "file": "standee-02.webp",
+          "w": 914,
+          "h": 1800
+        }
+      ]
+    }
+  ],
+  "about": {
+    "lead": "I’m Alpesh, a Creative Designer with 2.5+ years of experience. I turn ideas into visuals that look good and say the right thing.",
+    "more": "I take projects from first concept to final execution on my own, with care for consistency and detail.",
+    "photo": {
+      "file": "alpesh.webp",
+      "w": 1200,
+      "h": 1098,
+      "alt": "Alpesh Kanzariya, smiling"
+    },
+    "jobs": [
+      {
+        "place": "Crafters",
+        "role": "Creative Designer",
+        "time": "1.5 years"
+      },
+      {
+        "place": "Digital Wing",
+        "role": "Designer",
+        "time": "6 months"
+      },
+      {
+        "place": "Freelance",
+        "role": "Freelance Designer",
+        "time": "8 months"
+      }
+    ]
+  },
+  "links": {
+    "behance": "https://www.behance.net/alpeshkanzariya1",
+    "linkedin": "https://www.linkedin.com/in/alpesh-design/",
+    "email": "kanzariyaalpesh2023@gmail.com",
+    "resume": "https://drive.google.com/file/d/1qSQ1SjDHZ_ojxDV39ZvRfSLdwFTKllsa/view?usp=sharing",
+    "whatsapp": "919265907156",
+    "message": "Hi Alpesh, I have an idea."
+  }
+}

@@ -1,4 +1,13 @@
 {
+  "headers": [
+    { "source": "/admin(.*)", "headers": [
+      { "key": "Content-Security-Policy", "value": "default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; connect-src 'self' blob:; frame-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" },
+      { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+      { "key": "Referrer-Policy", "value": "same-origin" },
+      { "key": "X-Content-Type-Options", "value": "nosniff" },
+      { "key": "Cross-Origin-Opener-Policy", "value": "same-origin" }
+    ] }
+  ],
   "redirects": [
     { "source": "/work.html", "has": [{ "type": "query", "key": "p", "value": "orvex" }], "destination": "https://www.behance.net/gallery/258037059/ORVEX-Brand-Identity-Event-Branding", "permanent": false },
     { "source": "/work.html", "has": [{ "type": "query", "key": "p", "value": "winning-negotiation" }], "destination": "https://www.behance.net/gallery/257548745/Winning-Negotiation-Corporate-Training-Booklet-Design", "permanent": false },
