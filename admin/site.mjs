@@ -39,6 +39,8 @@ const plain = (v) => String(v ?? "").replace(/\s+/g, "").trim(); // links, addre
 const whole = (v) => Math.max(0, Math.round(Number(v)) || 0);
 const list = (v) => (Array.isArray(v) ? v : []);
 const picture = (p) => ({ file: plain(p?.file), w: whole(p?.w), h: whole(p?.h) });
+// A picture on a home card can also say what is in it, for Google and screen readers
+const cardPicture = (p) => ({ ...picture(p), ...(text(p?.alt) && { alt: text(p.alt) }) });
 const shown = (o) => (o?.hidden ? { hidden: true } : {});
 
 export function clean(c) {
@@ -54,7 +56,7 @@ export function clean(c) {
         shape: k?.shape === "tall" ? "tall" : "wide",
         intro: text(k?.intro),
         links: list(k?.links).map((l) => ({ label: text(l?.label), url: plain(l?.url) })),
-        pictures: list(k?.pictures).map(picture),
+        pictures: list(k?.pictures).map(cardPicture),
       })),
     },
     projects: list(c?.projects).map((p) => ({
@@ -184,7 +186,7 @@ export const isPath = (v) => Object.values(FOLDERS).some((f) => v.startsWith(f) 
 // ── Write: the pages with this content in them ──
 const esc = (v) => String(v).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
-const image = (p) => `            <img src="${FOLDERS.card}${esc(p.file)}" width="${p.w}" height="${p.h}" alt="" loading="lazy" decoding="async" draggable="false" />`;
+const image = (p, title) => `            <img src="${FOLDERS.card}${esc(p.file)}" width="${p.w}" height="${p.h}" alt="${esc(p.alt || title)}" loading="lazy" decoding="async" draggable="false" />`;
 function card(k) {
   const tall = k.shape === "tall" ? " is-tall" : "";
   const one = k.links.length === 1; // then the whole card is the link
@@ -201,7 +203,7 @@ function card(k) {
     ]),
     `          </div>`,
     `          <div class="previews">`,
-    ...k.pictures.filter((p) => p.file).map(image),
+    ...k.pictures.filter((p) => p.file).map((p) => image(p, k.title)),
     `          </div>`,
     one ? `        </a>` : `        </div>`,
   ].filter(Boolean).join("\n");
