@@ -87,7 +87,7 @@ function gitHub(method, url, headers, body) {
 // ── The server, answering like Vercel does ──
 Object.assign(process.env, { ADMIN_LOCAL: "1", GITHUB_WEB: `${here}/_github`, GITHUB_API: `${here}/_github`, GITHUB_CLIENT_ID: "practice", GITHUB_CLIENT_SECRET: process.env.PRACTICE_SECRET ?? createHash("sha256").update(copy).digest("hex") });
 const { handle } = await import("../api/_admin/handle.mjs");
-const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8", ".json": "application/json; charset=utf-8", ".webp": "image/webp", ".jpg": "image/jpeg", ".png": "image/png", ".ico": "image/x-icon", ".svg": "image/svg+xml" };
+const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8", ".json": "application/json; charset=utf-8", ".webp": "image/webp", ".jpg": "image/jpeg", ".png": "image/png", ".ico": "image/x-icon", ".woff2": "font/woff2", ".svg": "image/svg+xml" };
 const extra = (path) => Object.fromEntries((JSON.parse(readFileSync(source + "vercel.json", "utf8")).headers || []).filter((h) => new RegExp(`^${h.source}$`).test(path)).flatMap((h) => h.headers.map((x) => [x.key, x.value])));
 
 createServer(async (req, res) => {
@@ -111,6 +111,7 @@ createServer(async (req, res) => {
     let path = normalize(decodeURIComponent(url.pathname)).replace(/^(\.\.[/\\])+/, "");
     let file = join(/^\/admin(\/|$)/.test(path) ? source : copy, path);
     if (existsSync(file) && statSync(file).isDirectory()) file = join(file, "index.html");
+    if (!existsSync(file) && existsSync(`${file}.html`)) file += ".html"; // as Vercel's cleanUrls does
     if (/\/(\.git|tools|api)(\/|$)/.test(path) || !existsSync(file)) return res.writeHead(404, { "content-type": "text/plain" }).end("Not found");
     const data = readFileSync(file), etag = `"${createHash("md5").update(data).digest("hex")}"`;
     const headers = { "cache-control": "public, max-age=0, must-revalidate", etag, ...extra(url.pathname) };

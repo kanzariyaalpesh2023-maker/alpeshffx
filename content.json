@@ -5,6 +5,7 @@
     "cards": [
       {
         "id": "orvex",
+        "page": "orvex",
         "title": "ORVEX",
         "text": "Brand identity and event branding for a premium leadership programme, built on four pillars: collaboration, growth, focus and elevation.",
         "date": "Nov 2026",
@@ -20,22 +21,26 @@
           {
             "file": "orvex-08.webp",
             "w": 960,
-            "h": 630
+            "h": 630,
+            "alt": "ORVEX event stage screen with the line Where tomorrow starts today"
           },
           {
             "file": "orvex-09.webp",
             "w": 960,
-            "h": 630
+            "h": 630,
+            "alt": "ORVEX event lanyard and tote bag"
           },
           {
             "file": "orvex-12.webp",
             "w": 960,
-            "h": 630
+            "h": 630,
+            "alt": "Three ORVEX roll-up banners"
           }
         ]
       },
       {
         "id": "packaging",
+        "page": "packaging",
         "title": "Pouches, Bottles & Jars",
         "text": "A packaging system of 11 products, including 5 custom pouches, bottles and jars, designed from concept to print-ready files.",
         "date": "May 2025",
@@ -51,22 +56,26 @@
           {
             "file": "packaging-00.webp",
             "w": 960,
-            "h": 741
+            "h": 741,
+            "alt": "Lemon drink powder pouch and its label design"
           },
           {
             "file": "packaging-04.webp",
             "w": 960,
-            "h": 741
+            "h": 741,
+            "alt": "Pani puri masala pouch and its label design"
           },
           {
             "file": "packaging-11.webp",
             "w": 960,
-            "h": 741
+            "h": 741,
+            "alt": "Chaat masala jars and their label design"
           }
         ]
       },
       {
         "id": "social",
+        "page": "social-campaigns",
         "title": "Social Campaigns",
         "text": "Social media campaigns for a café, a ready-mix concrete brand, an agriculture company and a healthcare clinic.",
         "date": "2025",
@@ -94,17 +103,20 @@
           {
             "file": "barista-00.webp",
             "w": 720,
-            "h": 900
+            "h": 900,
+            "alt": "Barista Coffee July post with a cup of coffee"
           },
           {
             "file": "barista-02.webp",
             "w": 720,
-            "h": 900
+            "h": 900,
+            "alt": "Barista Coffee post for a sizzler plates carnival"
           },
           {
             "file": "barista-08.webp",
             "w": 720,
-            "h": 900
+            "h": 900,
+            "alt": "Barista Coffee post with photos of friends in the café"
           }
         ]
       }

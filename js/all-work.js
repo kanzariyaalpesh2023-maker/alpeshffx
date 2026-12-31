@@ -9,8 +9,7 @@
     turn: 0.035,     // slow turn on its own, per second
     drift: 0.07,     // how fast designs come out of the middle on their own, per second
     fade: [4.2, 7.6],// how deep the designs start and finish melting into the page colour
-    bend: 0.26,      // how sharply the tunnel curves away. 0 = straight
-    sway: 0.6,       // how quickly the curve changes sides as you go in
+    bend: 0.26,      // how sharply the tunnel curves away, always to the right. 0 = straight
     blur: 4,         // the blur at the very edge of the screen, in pixels
     blurPhone: 2.6,
     clear: [0.5, 1], // where the blur starts and is complete: 0 is the middle, 1 the edge
@@ -76,7 +75,7 @@
     for (let i = 0; i <= STEPS; i++) path[i * 2 + 1] -= z; // the mouth is at 0, deeper is below
   }
   // Further down the whole tunnel curves away to one side, as a pipe does. The vertex shader does the same.
-  const CURVE_FROM = -1.5, curve = [CONFIG.bend, 0]; // the depth it starts at; which way, and how sharply
+  const CURVE_FROM = -1.5, curve = [CONFIG.bend, 0]; // the depth it starts at; which way, and how sharply. It never changes, so the far end stays in one place
   function bent(x, y, z) {
     const s = CURVE_FROM - z, k = Math.hypot(...curve);
     if (s <= 0 || k < 1e-4) return [x, y, z];
@@ -422,9 +421,6 @@
     tint();
   }
   function draw(now, dt) {
-    // To the right first, then slowly round to the left and back as you travel
-    curve[0] = CONFIG.bend * Math.cos(travel * CONFIG.sway);
-    curve[1] = CONFIG.bend * 0.4 * Math.sin(travel * CONFIG.sway);
     aim(calm.matches ? 1 : 1 - Math.pow(1 - clamp((now - born) / 2200), 4));
     for (const o of tiles) o.t = FROM + ((((o.start - travel) % wall.length) + wall.length) % wall.length);
     over = pointer.mouse && !held && !opened ? find(pointer.x, pointer.y) : null;
@@ -465,7 +461,7 @@
   }
   // ── The words over the tunnel: every letter turns dark or light by what is behind it ──
   // (The "difference" blend mode does this too, but greys out over browns, greys and oranges.)
-  const words = [...document.querySelectorAll(".name, .top nav > a, .menu > button, .hint, .switch")].map((el) => {
+  const words = [...document.querySelectorAll(".name, .top nav > a, .menu > button, .hint, .foot-link, .switch")].map((el) => {
     const text = document.createElement("span");
     text.className = "ink";
     text.append(...el.childNodes);

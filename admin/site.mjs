@@ -10,7 +10,9 @@
   tools/check.mjs says which rule no longer fits. Run it after editing the HTML by hand.
 */
 
-export const PAGES = ["index.html", "about.html", "all-work.html"];
+// One page per project on Home. A card opens it through its `page`; the words on it are in the HTML itself.
+const CASES = ["orvex", "packaging", "social-campaigns"];
+export const PAGES = ["index.html", "about.html", "all-work.html", ...CASES.map((name) => `${name}.html`), "privacy.html"];
 export const DATA = "js/all-work-data.js";
 export const CONTENT = "content.json";
 
@@ -39,6 +41,8 @@ const plain = (v) => String(v ?? "").replace(/\s+/g, "").trim(); // links, addre
 const whole = (v) => Math.max(0, Math.round(Number(v)) || 0);
 const list = (v) => (Array.isArray(v) ? v : []);
 const picture = (p) => ({ file: plain(p?.file), w: whole(p?.w), h: whole(p?.h) });
+// A picture on a home card can also say what is in it, for Google and screen readers
+const cardPicture = (p) => ({ ...picture(p), ...(text(p?.alt) && { alt: text(p.alt) }) });
 const shown = (o) => (o?.hidden ? { hidden: true } : {});
 
 export function clean(c) {
@@ -47,6 +51,7 @@ export function clean(c) {
       line: text(c?.home?.line),
       cards: list(c?.home?.cards).map((k) => ({
         id: plain(k?.id),
+        ...(CASES.includes(k?.page) && { page: k.page }),
         ...shown(k),
         title: text(k?.title),
         text: text(k?.text),
@@ -54,7 +59,7 @@ export function clean(c) {
         shape: k?.shape === "tall" ? "tall" : "wide",
         intro: text(k?.intro),
         links: list(k?.links).map((l) => ({ label: text(l?.label), url: plain(l?.url) })),
-        pictures: list(k?.pictures).map(picture),
+        pictures: list(k?.pictures).map(cardPicture),
       })),
     },
     projects: list(c?.projects).map((p) => ({
@@ -184,27 +189,35 @@ export const isPath = (v) => Object.values(FOLDERS).some((f) => v.startsWith(f) 
 // ── Write: the pages with this content in them ──
 const esc = (v) => String(v).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
-const image = (p) => `            <img src="${FOLDERS.card}${esc(p.file)}" width="${p.w}" height="${p.h}" alt="" loading="lazy" decoding="async" draggable="false" />`;
+const image = (p, title) => `            <img src="${FOLDERS.card}${esc(p.file)}" width="${p.w}" height="${p.h}" alt="${esc(p.alt || title)}" loading="lazy" decoding="async" draggable="false" />`;
 function card(k) {
   const tall = k.shape === "tall" ? " is-tall" : "";
-  const one = k.links.length === 1; // then the whole card is the link
+  const one = k.page || k.links.length === 1; // then the whole card is the link
   return [
-    one ? `        <a class="project${tall}" href="${esc(k.links[0].url)}" target="_blank" rel="noopener">` : `        <div class="project${tall}">`,
+    k.page ? `        <a class="project${tall}" href="${k.page}">` : one ? `        <a class="project${tall}" href="${esc(k.links[0].url)}" target="_blank" rel="noopener">` : `        <div class="project${tall}">`,
     `          <div class="p-text">`,
     `            <h3>${esc(k.title)}</h3>`,
     `            <p>${esc(k.text)}</p>`,
     k.date && `            <p class="date">${esc(k.date)}</p>`,
-    ...(one ? [`            <p class="go"><span>[${esc(k.links[0].label)}]</span></p>`] : [
+    ...(one ? [`            <p class="go"><span>[${esc(k.page ? "See the project" : k.links[0].label)}]</span></p>`] : [
       `            <p class="go">${esc(k.intro || "See them on Behance:")}<br />`,
       ...k.links.map((l) => `              <a href="${esc(l.url)}" target="_blank" rel="noopener">[${esc(l.label)}]</a>`),
       `            </p>`,
     ]),
     `          </div>`,
     `          <div class="previews">`,
-    ...k.pictures.filter((p) => p.file).map(image),
+    ...k.pictures.filter((p) => p.file).map((p) => image(p, k.title)),
     `          </div>`,
     one ? `        </a>` : `        </div>`,
   ].filter(Boolean).join("\n");
+}
+
+// On a project's page: the links of its card, or the Behance profile once that card is gone
+function behance(c, page) {
+  const k = c.home.cards.find((o) => o.page === page), links = k?.links.filter((l) => l.url && l.label) || [];
+  const go = (l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">[${esc(l.label)}]</a>`;
+  if (!links.length) return go({ url: c.links.behance, label: "See more on Behance" });
+  return (links.length > 1 ? `${esc(k.intro || "See them on Behance:")}<br />` : "") + links.map(go).join(" ");
 }
 
 export const whatsapp = (l) => `https://wa.me/${l.whatsapp}?text=${encodeURIComponent(l.message)}`;
@@ -234,6 +247,15 @@ const RULES = {
   "all-work.html": [
     ...ON_EVERY_PAGE,
     ["Behance without JavaScript", /(<noscript><p class="plain"><a href=")[^"]*(")/, (c) => esc(c.links.behance)],
+  ],
+  ...Object.fromEntries(CASES.map((page) => [`${page}.html`, [
+    ...ON_EVERY_PAGE,
+    ["the Behance links", /(<p class="case-go">)[^]*?(<\/p>)/, (c) => behance(c, page)],
+  ]])),
+  "privacy.html": [
+    ...ON_EVERY_PAGE,
+    ["the email", /(<p class="privacy-mail">Email: )[^]*?(<\/p>)/, (c) => `<a href="mailto:${esc(c.links.email)}">${esc(c.links.email)}</a>`],
+    ["the request form", /(<form class="ask" action="mailto:)[^"]*(")/, (c) => esc(c.links.email)],
   ],
 };
 

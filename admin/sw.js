@@ -10,6 +10,7 @@ self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (url.origin !== location.origin || !url.pathname.startsWith(PREVIEW)) return;
-  const path = url.pathname.slice(PREVIEW.length) || "index.html";
+  const asked = url.pathname.slice(PREVIEW.length) || "index.html";
+  const path = asked.includes(".") ? asked : `${asked}.html`; // the site's links have no .html
   e.respondWith(caches.open("admin-preview").then((box) => box.match(PREVIEW + path)).then((found) => found || fetch(`/${path}`)));
 });

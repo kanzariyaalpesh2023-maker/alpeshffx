@@ -13,8 +13,8 @@
 /* They stay in the background: the designs come first */
 .all-work .foot { font-size: 13px; }
 .all-work .top .name { font-size: 15px; }
-.all-work :is(.name, .burger, .hint, .switch) { opacity: 0.7; transition: opacity 0.3s ease; }
-.all-work .switch:is(:hover, :focus-visible), .all-work .name:focus-visible, .all-work .burger[aria-expanded="true"] { opacity: 1; }
+.all-work :is(.name, .burger, .hint, .foot-link, .switch) { opacity: 0.7; transition: opacity 0.3s ease; }
+.all-work :is(.foot-link, .switch):is(:hover, :focus-visible), .all-work .name:focus-visible, .all-work .burger[aria-expanded="true"] { opacity: 1; }
 .is-list .all-work .hint { opacity: 0; }
 @media (min-width: 760px) {
   .all-work nav { font-size: 13px; }
@@ -29,10 +29,10 @@
 
 .foot { position: fixed; z-index: 2; inset: auto var(--edge) clamp(16px, 2.6svh, 28px); display: flex; justify-content: space-between; align-items: center; gap: 24px; pointer-events: none; }
 .hint { transition: opacity 0.3s ease; }
-.switch, .shown-close, .shown a { padding: 10px 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: none; white-space: nowrap; cursor: pointer; pointer-events: auto; }
-.switch { margin-left: auto; }
-:is(.switch, .shown-close, .shown a):hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1.5px; }
-:is(.switch, .shown-close, .shown a, .list a):focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 2px; }
+.foot-link, .switch, .shown-close, .shown a { padding: 10px 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: none; white-space: nowrap; cursor: pointer; pointer-events: auto; }
+.foot-link { margin-left: auto; }
+:is(.foot-link, .switch, .shown-close, .shown a):hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1.5px; }
+:is(.foot-link, .switch, .shown-close, .shown a, .list a):focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 2px; }
 
 /* The project list, in place of the tunnel */
 .list { position: fixed; inset: 0; margin: 0; padding: clamp(96px, 15svh, 160px) var(--edge) 88px; list-style: none; overflow-y: auto; background: var(--bg); opacity: 0; visibility: hidden; transition: opacity 0.4s ease, visibility 0s 0.4s; }

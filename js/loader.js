@@ -30,7 +30,6 @@
     exit: 1.4, // how long each ring takes to open out
     exitStagger: 0.05,
     fade: 0.8, // page fading in; matches .loader transition in loader.css
-    oncePerVisit: true, // plays once per visit, not again on later pages
     assets: [], // image URLs the landing page needs before it shows
   };
 
@@ -264,10 +263,11 @@
     frame = requestAnimationFrame(tick);
   }
 
-  // Coming back from another page of this site, such as About: no second loading screen.
+  // Coming back from another page of this site, such as About, or a refresh: no second loading
+  // screen. The browser knows this by itself, so nothing is saved on the visitor's device.
   function returning() {
     const how = performance.getEntriesByType("navigation")[0]?.type;
-    return how === "back_forward" || (how === "navigate" && document.referrer.startsWith(`${location.origin}/`));
+    return how === "back_forward" || how === "reload" || (how === "navigate" && document.referrer.startsWith(`${location.origin}/`));
   }
 
   // No loading screen this time, so nothing on the page waits for it either
@@ -278,14 +278,6 @@
 
   async function start() {
     if (returning()) return skip();
-    if (CONFIG.oncePerVisit) {
-      let seen = false;
-      try {
-        seen = sessionStorage.getItem("loader") === "1";
-        sessionStorage.setItem("loader", "1");
-      } catch {} // storage blocked: just play it
-      if (seen) return skip();
-    }
     // Wait briefly for the font so letters don't change shape mid-animation.
     await Promise.race([document.fonts.load("600 20px 'Instrument Sans'", "A"), new Promise((r) => setTimeout(r, 1200))]);
     play();

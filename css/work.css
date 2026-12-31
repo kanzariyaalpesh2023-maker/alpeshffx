@@ -42,12 +42,10 @@ a.project:is(:hover, :focus-visible) .go span, .go a:is(:hover, :focus-visible) 
 .previews img:nth-child(2) { --x: 59%; --r: 2deg; --i: 1; }
 .previews img:nth-child(3) { --x: 84%; --r: -2deg; --i: 2; }
 
-/* With a mouse: the row under it opens, the others step back */
+/* With a mouse: the pictures are always there, the row under it comes forward, the others step back */
 @media (hover: hover) and (min-width: 760px) {
-  .previews img { opacity: 0; }
-  .project:not(:hover, :focus-visible, :has(:focus-visible)) .previews img { transform: translate(-80%, -45%) rotateY(-22deg) rotateX(6deg) rotateZ(var(--r)) scale(0.82); }
+  .project:not(:hover, :focus-visible, :has(:focus-visible)) .previews img { transform: translate(-50%, -50%) rotateY(-22deg) rotateX(6deg) rotateZ(var(--r)) scale(0.94); }
   .project:is(:hover, :focus-visible, :has(:focus-visible)) { background: #fff; outline: none; }
-  .project:is(:hover, :focus-visible, :has(:focus-visible)) .previews img { opacity: 1; }
   .projects:has(.project:hover, .project:focus-visible, .project :focus-visible) .project:not(:hover, :focus-visible, :has(:focus-visible)) { filter: blur(5px); opacity: 0.35; }
 }
 

@@ -12,12 +12,21 @@
   <meta property="og:description" content="Creative designer working on branding, packaging and campaigns. You bring the idea, I make it visible." />
   <meta property="og:image" content="https://www.alpeshffx.info/media/share.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:site_name" content="Alpesh Kanzariya" />
+  <!-- The name Google shows for the site, and who it belongs to -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "WebSite", "name": "Alpesh Kanzariya", "alternateName": "alpeshffx.info", "url": "https://www.alpeshffx.info/" },
+      { "@type": "Person", "name": "Alpesh Kanzariya", "jobTitle": "Creative Designer", "url": "https://www.alpeshffx.info/", "sameAs": ["https://www.behance.net/alpeshkanzariya1", "https://www.linkedin.com/in/alpesh-design/"] }
+    ]
+  }
+  </script>
   <link rel="icon" href="favicon.ico" sizes="48x48" />
   <link rel="icon" href="media/icon/tab-large.png" type="image/png" sizes="192x192" />
   <link rel="apple-touch-icon" href="media/icon/phone.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="preload" href="media/font/instrument-sans.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="css/loader.css" />
   <link rel="stylesheet" href="css/hero.css" />
   <link rel="stylesheet" href="css/process.css" />
@@ -34,12 +43,12 @@
   <main id="page">
     <section class="hero" id="hero" tabindex="-1">
       <header class="top">
-        <a class="name" href="index.html" aria-label="Alpesh, home">Alpesh</a>
+        <a class="name" href="./" aria-label="Alpesh, home">Alpesh</a>
         <!-- On a phone the three lines open the menu from the side: js/menu.js -->
         <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><i></i></button>
         <nav id="site-menu" aria-label="Main">
-          <a href="about.html">About Us</a>
-          <a href="all-work.html">Work</a>
+          <a href="about">About</a>
+          <a href="all-work">Work</a>
           <div class="menu">
             <button type="button" aria-expanded="false" aria-controls="contact-menu">Contact</button>
             <div class="drop" id="contact-menu">
@@ -113,52 +122,47 @@
     <section class="work" id="work" aria-labelledby="work-title">
       <h2 class="heading" id="work-title">Here’s the work.</h2>
       <div class="projects">
-        <a class="project" href="https://www.behance.net/gallery/258037059/ORVEX-Brand-Identity-Event-Branding" target="_blank" rel="noopener">
+        <a class="project" href="orvex">
           <div class="p-text">
             <h3>ORVEX</h3>
             <p>Brand identity and event branding for a premium leadership programme, built on four pillars: collaboration, growth, focus and elevation.</p>
             <p class="date">Nov 2026</p>
-            <p class="go"><span>[See the brand on Behance]</span></p>
+            <p class="go"><span>[See the project]</span></p>
           </div>
           <div class="previews">
-            <img src="media/work/orvex-08.webp" width="960" height="630" alt="" loading="lazy" decoding="async" draggable="false" />
-            <img src="media/work/orvex-09.webp" width="960" height="630" alt="" loading="lazy" decoding="async" draggable="false" />
-            <img src="media/work/orvex-12.webp" width="960" height="630" alt="" loading="lazy" decoding="async" draggable="false" />
+            <img src="media/work/orvex-08.webp" width="960" height="630" alt="ORVEX event stage screen with the line Where tomorrow starts today" loading="lazy" decoding="async" draggable="false" />
+            <img src="media/work/orvex-09.webp" width="960" height="630" alt="ORVEX event lanyard and tote bag" loading="lazy" decoding="async" draggable="false" />
+            <img src="media/work/orvex-12.webp" width="960" height="630" alt="Three ORVEX roll-up banners" loading="lazy" decoding="async" draggable="false" />
           </div>
         </a>
-        <a class="project" href="https://www.behance.net/gallery/225551489/Packaging-Design-Pouches-Bottles-Jars" target="_blank" rel="noopener">
+        <a class="project" href="packaging">
           <div class="p-text">
             <h3>Pouches, Bottles &amp; Jars</h3>
             <p>A packaging system of 11 products, including 5 custom pouches, bottles and jars, designed from concept to print-ready files.</p>
             <p class="date">May 2025</p>
-            <p class="go"><span>[See the packaging on Behance]</span></p>
+            <p class="go"><span>[See the project]</span></p>
           </div>
           <div class="previews">
-            <img src="media/work/packaging-00.webp" width="960" height="741" alt="" loading="lazy" decoding="async" draggable="false" />
-            <img src="media/work/packaging-04.webp" width="960" height="741" alt="" loading="lazy" decoding="async" draggable="false" />
-            <img src="media/work/packaging-11.webp" width="960" height="741" alt="" loading="lazy" decoding="async" draggable="false" />
+            <img src="media/work/packaging-00.webp" width="960" height="741" alt="Lemon drink powder pouch and its label design" loading="lazy" decoding="async" draggable="false" />
+            <img src="media/work/packaging-04.webp" width="960" height="741" alt="Pani puri masala pouch and its label design" loading="lazy" decoding="async" draggable="false" />
+            <img src="media/work/packaging-11.webp" width="960" height="741" alt="Chaat masala jars and their label design" loading="lazy" decoding="async" draggable="false" />
           </div>
         </a>
-        <div class="project is-tall">
+        <a class="project is-tall" href="social-campaigns">
           <div class="p-text">
             <h3>Social Campaigns</h3>
             <p>Social media campaigns for a café, a ready-mix concrete brand, an agriculture company and a healthcare clinic.</p>
             <p class="date">2025</p>
-            <p class="go">See them on Behance:<br />
-              <a href="https://www.behance.net/gallery/228772935/Cafe-Social-Media-Campaign-Design" target="_blank" rel="noopener">[Café]</a>
-              <a href="https://www.behance.net/gallery/228567793/Ready-Mix-Concrete-Social-Media-Campaign-Design" target="_blank" rel="noopener">[Concrete]</a>
-              <a href="https://www.behance.net/gallery/224115021/Social-Media-Creative-For-Agriculture" target="_blank" rel="noopener">[Agriculture]</a>
-              <a href="https://www.behance.net/gallery/218171395/Creative-Clean-Social-Media-Design-for-Healthcare" target="_blank" rel="noopener">[Healthcare]</a>
-            </p>
+            <p class="go"><span>[See the project]</span></p>
           </div>
           <div class="previews">
-            <img src="media/work/barista-00.webp" width="720" height="900" alt="" loading="lazy" decoding="async" draggable="false" />
-            <img src="media/work/barista-02.webp" width="720" height="900" alt="" loading="lazy" decoding="async" draggable="false" />
-            <img src="media/work/barista-08.webp" width="720" height="900" alt="" loading="lazy" decoding="async" draggable="false" />
+            <img src="media/work/barista-00.webp" width="720" height="900" alt="Barista Coffee July post with a cup of coffee" loading="lazy" decoding="async" draggable="false" />
+            <img src="media/work/barista-02.webp" width="720" height="900" alt="Barista Coffee post for a sizzler plates carnival" loading="lazy" decoding="async" draggable="false" />
+            <img src="media/work/barista-08.webp" width="720" height="900" alt="Barista Coffee post with photos of friends in the café" loading="lazy" decoding="async" draggable="false" />
           </div>
-        </div>
+        </a>
       </div>
-      <a class="see-all" href="all-work.html">[See all work]</a>
+      <a class="see-all" href="all-work">[See all work]</a>
     </section>
 
     <!-- Swipe, click or press Enter to open a WhatsApp chat: js/cta.js. Number and first message are in the link. -->
@@ -178,8 +182,11 @@
     </button>
   </main>
 
+  <footer class="legal"><a href="privacy">Privacy</a></footer>
+
   <script src="js/hero.js"></script>
   <script src="js/menu.js"></script>
+  <script src="js/guard.js"></script>
   <script src="js/top.js"></script>
   <script src="js/form.js"></script>
   <script src="js/process.js"></script>

@@ -22,7 +22,6 @@ export async function start() {
       setTimeout(stop, 5000);
     });
     await refetch();
-    sessionStorage.setItem("loader", "1"); // no loading screen in the preview
     able = true;
   } catch (e) { console.warn("No preview here:", e); }
 }
@@ -108,7 +107,7 @@ export function preview() {
   function follow(e) {
     const a = e.target.closest?.("a");
     if (!a || a.target === "_blank") return;
-    const name = new URL(a.href).pathname.split("/").pop() || "index.html";
+    const last = new URL(a.href).pathname.split("/").pop() || "index", name = last.includes(".") ? last : `${last}.html`; // the site's links have no .html
     if (!NAMES[name] || name === page) return;
     e.preventDefault();
     e.stopPropagation();

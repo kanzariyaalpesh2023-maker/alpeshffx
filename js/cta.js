@@ -14,7 +14,7 @@
 
   swipe.insertAdjacentHTML("beforeend", `
     <span class="socket"><svg viewBox="-1 -1 2 2" aria-hidden="true">
-      <filter id="pressed" x="-10%" y="-10%" width="120%" height="120%">
+      <filter id="pressed" x="-30%" y="-30%" width="160%" height="160%">
         <feOffset in="SourceAlpha" dy="0.09"/><feGaussianBlur stdDeviation="0.05"/>
         <feComposite in="SourceAlpha" operator="out"/>
         <feColorMatrix values="0 0 0 0 .29  0 0 0 0 .19  0 0 0 0 0  0 0 0 .7 0" result="shade"/>

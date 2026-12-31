@@ -1,5 +1,14 @@
 {
+  "cleanUrls": true,
   "headers": [
+    { "source": "/((?!admin).*)", "headers": [
+      { "key": "X-Content-Type-Options", "value": "nosniff" },
+      { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+      { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
+    ] },
+    { "source": "/media/font/(.*)", "headers": [
+      { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+    ] },
     { "source": "/admin(.*)", "headers": [
       { "key": "Content-Security-Policy", "value": "default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; connect-src 'self' blob:; frame-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" },
       { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
@@ -9,11 +18,17 @@
     ] }
   ],
   "redirects": [
-    { "source": "/work.html", "has": [{ "type": "query", "key": "p", "value": "orvex" }], "destination": "https://www.behance.net/gallery/258037059/ORVEX-Brand-Identity-Event-Branding", "permanent": false },
+    { "source": "/work", "has": [{ "type": "query", "key": "p", "value": "orvex" }], "destination": "/orvex", "permanent": false },
+    { "source": "/work", "has": [{ "type": "query", "key": "p", "value": "winning-negotiation" }], "destination": "https://www.behance.net/gallery/257548745/Winning-Negotiation-Corporate-Training-Booklet-Design", "permanent": false },
+    { "source": "/work", "has": [{ "type": "query", "key": "p", "value": "packaging" }], "destination": "/packaging", "permanent": false },
+    { "source": "/work", "has": [{ "type": "query", "key": "p", "value": "social-campaigns" }], "destination": "/social-campaigns", "permanent": false },
+    { "source": "/work", "destination": "/all-work", "permanent": false },
+    { "source": "/projects", "destination": "/all-work", "permanent": false },
+    { "source": "/work.html", "has": [{ "type": "query", "key": "p", "value": "orvex" }], "destination": "/orvex", "permanent": false },
     { "source": "/work.html", "has": [{ "type": "query", "key": "p", "value": "winning-negotiation" }], "destination": "https://www.behance.net/gallery/257548745/Winning-Negotiation-Corporate-Training-Booklet-Design", "permanent": false },
-    { "source": "/work.html", "has": [{ "type": "query", "key": "p", "value": "packaging" }], "destination": "https://www.behance.net/gallery/225551489/Packaging-Design-Pouches-Bottles-Jars", "permanent": false },
-    { "source": "/work.html", "has": [{ "type": "query", "key": "p", "value": "social-campaigns" }], "destination": "/#work", "permanent": false },
-    { "source": "/work.html", "destination": "/all-work.html", "permanent": false },
-    { "source": "/projects.html", "destination": "/all-work.html", "permanent": false }
+    { "source": "/work.html", "has": [{ "type": "query", "key": "p", "value": "packaging" }], "destination": "/packaging", "permanent": false },
+    { "source": "/work.html", "has": [{ "type": "query", "key": "p", "value": "social-campaigns" }], "destination": "/social-campaigns", "permanent": false },
+    { "source": "/work.html", "destination": "/all-work", "permanent": false },
+    { "source": "/projects.html", "destination": "/all-work", "permanent": false }
   ]
 }
