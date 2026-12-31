@@ -22,7 +22,6 @@ export async function start() {
       setTimeout(stop, 5000);
     });
     await refetch();
-    sessionStorage.setItem("loader", "1"); // no loading screen in the preview
     able = true;
   } catch (e) { console.warn("No preview here:", e); }
 }

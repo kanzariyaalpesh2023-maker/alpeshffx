@@ -12,7 +12,7 @@
 
 // One page per project on Home. A card opens it through its `page`; the words on it are in the HTML itself.
 const CASES = ["orvex", "packaging", "social-campaigns"];
-export const PAGES = ["index.html", "about.html", "all-work.html", ...CASES.map((name) => `${name}.html`)];
+export const PAGES = ["index.html", "about.html", "all-work.html", ...CASES.map((name) => `${name}.html`), "privacy.html"];
 export const DATA = "js/all-work-data.js";
 export const CONTENT = "content.json";
 
@@ -252,6 +252,11 @@ const RULES = {
     ...ON_EVERY_PAGE,
     ["the Behance links", /(<p class="case-go">)[^]*?(<\/p>)/, (c) => behance(c, page)],
   ]])),
+  "privacy.html": [
+    ...ON_EVERY_PAGE,
+    ["the email", /(<p class="privacy-mail">Email: )[^]*?(<\/p>)/, (c) => `<a href="mailto:${esc(c.links.email)}">${esc(c.links.email)}</a>`],
+    ["the request form", /(<form class="ask" action="mailto:)[^"]*(")/, (c) => esc(c.links.email)],
+  ],
 };
 
 function data(c) {

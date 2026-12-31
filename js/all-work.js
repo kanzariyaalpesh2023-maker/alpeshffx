@@ -461,7 +461,7 @@
   }
   // ── The words over the tunnel: every letter turns dark or light by what is behind it ──
   // (The "difference" blend mode does this too, but greys out over browns, greys and oranges.)
-  const words = [...document.querySelectorAll(".name, .top nav > a, .menu > button, .hint, .switch")].map((el) => {
+  const words = [...document.querySelectorAll(".name, .top nav > a, .menu > button, .hint, .foot-link, .switch")].map((el) => {
     const text = document.createElement("span");
     text.className = "ink";
     text.append(...el.childNodes);

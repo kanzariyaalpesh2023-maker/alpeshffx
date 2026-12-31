@@ -1,0 +1,20 @@
+/* ── Privacy page: the rows of a project page (case.css), plus lists and one small form ── */
+.case-row div > * + * { margin-top: 0.8em; }
+.privacy .case-row a { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.privacy .case-row a:hover { text-decoration-thickness: 2px; }
+.privacy ul { padding-left: 1.1em; font-size: clamp(16px, 1.2vw, 19px); line-height: 1.6; }
+.privacy .case-row { scroll-margin-top: 90px; }
+.privacy-date { padding: 24px 0 clamp(40px, 7svh, 72px); border-top: 1px solid var(--line); opacity: 0.62; }
+
+.ask { display: grid; justify-items: start; max-width: 520px; font-size: 16px; }
+.case-row .ask { margin-top: 24px; }
+.ask label { font-weight: 600; }
+.ask label span { font-weight: 500; opacity: 0.62; }
+.case-row .ask > * + * { margin-top: 8px; }
+.case-row .ask > * + label { margin-top: 20px; }
+.ask :is(select, textarea) { width: 100%; padding: 12px 14px; border: 1px solid rgb(17 17 17 / 0.5); border-radius: 8px; background: transparent; color: inherit; font: inherit; }
+.ask textarea { resize: vertical; }
+.ask textarea::placeholder { color: rgb(17 17 17 / 0.62); }
+.case-row .ask button { margin-top: 14px; padding: 10px 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+.ask button:hover { text-decoration: underline; text-underline-offset: 5px; }
+.ask :is(select, textarea, button):focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
