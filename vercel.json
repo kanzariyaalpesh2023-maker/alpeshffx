@@ -10,16 +10,16 @@
     ] }
   ],
   "redirects": [
-    { "source": "/work", "has": [{ "type": "query", "key": "p", "value": "orvex" }], "destination": "https://www.behance.net/gallery/258037059/ORVEX-Brand-Identity-Event-Branding", "permanent": false },
+    { "source": "/work", "has": [{ "type": "query", "key": "p", "value": "orvex" }], "destination": "/orvex", "permanent": false },
     { "source": "/work", "has": [{ "type": "query", "key": "p", "value": "winning-negotiation" }], "destination": "https://www.behance.net/gallery/257548745/Winning-Negotiation-Corporate-Training-Booklet-Design", "permanent": false },
-    { "source": "/work", "has": [{ "type": "query", "key": "p", "value": "packaging" }], "destination": "https://www.behance.net/gallery/225551489/Packaging-Design-Pouches-Bottles-Jars", "permanent": false },
-    { "source": "/work", "has": [{ "type": "query", "key": "p", "value": "social-campaigns" }], "destination": "/#work", "permanent": false },
+    { "source": "/work", "has": [{ "type": "query", "key": "p", "value": "packaging" }], "destination": "/packaging", "permanent": false },
+    { "source": "/work", "has": [{ "type": "query", "key": "p", "value": "social-campaigns" }], "destination": "/social-campaigns", "permanent": false },
     { "source": "/work", "destination": "/all-work", "permanent": false },
     { "source": "/projects", "destination": "/all-work", "permanent": false },
-    { "source": "/work.html", "has": [{ "type": "query", "key": "p", "value": "orvex" }], "destination": "https://www.behance.net/gallery/258037059/ORVEX-Brand-Identity-Event-Branding", "permanent": false },
+    { "source": "/work.html", "has": [{ "type": "query", "key": "p", "value": "orvex" }], "destination": "/orvex", "permanent": false },
     { "source": "/work.html", "has": [{ "type": "query", "key": "p", "value": "winning-negotiation" }], "destination": "https://www.behance.net/gallery/257548745/Winning-Negotiation-Corporate-Training-Booklet-Design", "permanent": false },
-    { "source": "/work.html", "has": [{ "type": "query", "key": "p", "value": "packaging" }], "destination": "https://www.behance.net/gallery/225551489/Packaging-Design-Pouches-Bottles-Jars", "permanent": false },
-    { "source": "/work.html", "has": [{ "type": "query", "key": "p", "value": "social-campaigns" }], "destination": "/#work", "permanent": false },
+    { "source": "/work.html", "has": [{ "type": "query", "key": "p", "value": "packaging" }], "destination": "/packaging", "permanent": false },
+    { "source": "/work.html", "has": [{ "type": "query", "key": "p", "value": "social-campaigns" }], "destination": "/social-campaigns", "permanent": false },
     { "source": "/work.html", "destination": "/all-work", "permanent": false },
     { "source": "/projects.html", "destination": "/all-work", "permanent": false }
   ]

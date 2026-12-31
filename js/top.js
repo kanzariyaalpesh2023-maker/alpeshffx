@@ -12,7 +12,7 @@
 
   // How bright the page is (0 to 1) behind a point of the screen: a design, or the section itself
   const SIZE = 16;
-  const pictures = [...document.querySelectorAll(".previews img")];
+  const pictures = [...document.querySelectorAll(".previews img, .shot")];
   const seen = new Map();
   function brightness(img) {
     if (!seen.has(img)) {

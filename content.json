@@ -5,6 +5,7 @@
     "cards": [
       {
         "id": "orvex",
+        "page": "orvex",
         "title": "ORVEX",
         "text": "Brand identity and event branding for a premium leadership programme, built on four pillars: collaboration, growth, focus and elevation.",
         "date": "Nov 2026",
@@ -39,6 +40,7 @@
       },
       {
         "id": "packaging",
+        "page": "packaging",
         "title": "Pouches, Bottles & Jars",
         "text": "A packaging system of 11 products, including 5 custom pouches, bottles and jars, designed from concept to print-ready files.",
         "date": "May 2025",
@@ -73,6 +75,7 @@
       },
       {
         "id": "social",
+        "page": "social-campaigns",
         "title": "Social Campaigns",
         "text": "Social media campaigns for a café, a ready-mix concrete brand, an agriculture company and a healthcare clinic.",
         "date": "2025",
